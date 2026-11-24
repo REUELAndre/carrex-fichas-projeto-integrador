@@ -35,6 +35,13 @@
     </select>
     <button type="submit" class="secundario">Vincular rota</button>
   </form>
+  {% if ficha.status == 'PENDENTE' %}
+  <a class="botao-link" href="{{ url_for('editar', ficha_id=ficha.id) }}">Editar</a>
+  <form method="post" action="{{ url_for('excluir', ficha_id=ficha.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="secundario">Excluir</button>
+  </form>
+  {% endif %}
   {% if not ficha.frete_pago %}
   <form method="post" action="{{ url_for('dar_baixa', ficha_id=ficha.id) }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

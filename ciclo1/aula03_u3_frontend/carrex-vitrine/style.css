@@ -1,0 +1,29 @@
+/* Sprint 1: reset e identidade */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --azul: #1f3a5f; --fundo: #f5f6f8; --cartao: #fff; --texto: #1d2330; --borda: #d9dde3; }
+body { font-family: system-ui, "Segoe UI", Roboto, sans-serif; background: var(--fundo); color: var(--texto); }
+header { background: var(--azul); color: #fff; text-align: center; padding: 1.6rem 1rem; }
+header h1 { font-size: 1.7rem; }
+main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+footer { text-align: center; padding: 1rem; color: #777; font-size: .85rem; }
+
+/* Sprint 2: grade responsiva — colunas nascem e somem conforme a largura */
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; gap: .5rem; }
+.cartao h3 { font-size: 1.05rem; }
+.etiqueta { align-self: flex-start; font-size: .75rem; background: #dbe8fb; color: var(--azul); padding: .1rem .5rem; border-radius: 10px; }
+.preco { font-weight: 700; }
+
+/* Sprint 3: busca, botões e tema escuro */
+.controles { display: grid; gap: .4rem; max-width: 480px; }
+input[type="search"] { padding: .55rem .7rem; border: 1px solid var(--borda); border-radius: 6px; font: inherit; }
+button { font: inherit; padding: .4rem .8rem; border-radius: 6px; border: 1px solid var(--azul); background: #fff; color: var(--azul); cursor: pointer; }
+header button { margin-top: .8rem; border-color: #fff; }
+#favoritos { margin-top: 1rem; background: var(--cartao); border: 1px solid var(--borda); border-radius: 8px; padding: .8rem 1rem; }
+#favoritos h2 { font-size: 1rem; margin-bottom: .3rem; }
+#lista-favoritos { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
+#lista-favoritos li { background: #fff4d6; padding: .15rem .6rem; border-radius: 10px; font-size: .85rem; }
+#lista-favoritos li.vazio { background: none; color: #777; }
+.erro { margin-top: 1rem; background: #fde2d6; border: 1px solid #e8a07f; padding: .6rem; border-radius: 6px; }
+body.escuro { --fundo: #12161d; --cartao: #1c222c; --texto: #e7eaf0; --borda: #2e3644; }
+body.escuro button { background: var(--cartao); color: var(--texto); }

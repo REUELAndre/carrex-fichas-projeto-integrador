@@ -1,0 +1,8 @@
+[
+  {"nome": "Coleta em Goiânia", "descricao": "Buscamos a mercadoria no seu endereço em Goiânia e região metropolitana.", "tag": "coleta", "preco": "a partir de R$ 60"},
+  {"nome": "Entrega em Brasília", "descricao": "Entrega no Plano Piloto e regiões administrativas, com comprovante assinado.", "tag": "entrega", "preco": "a partir de R$ 80"},
+  {"nome": "Rota Anápolis", "descricao": "Coleta e entrega em Anápolis no trajeto GYN ⇄ BSB.", "tag": "entrega", "preco": "a partir de R$ 70"},
+  {"nome": "Retirada na base", "descricao": "Mercadoria guardada na base: o destinatário retira quando puder.", "tag": "base", "preco": "sem custo extra"},
+  {"nome": "Frete expresso", "descricao": "Saída no mesmo dia para cargas pequenas, conforme a disponibilidade da rota.", "tag": "expresso", "preco": "sob consulta"},
+  {"nome": "Frete fracionado", "descricao": "Pague só pelo volume que ocupa: ideal para comércio e distribuidoras.", "tag": "comercio", "preco": "por volume"}
+]

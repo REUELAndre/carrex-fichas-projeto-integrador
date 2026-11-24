@@ -73,6 +73,34 @@ def mudar_status(ficha_id):
     return ficha_json(f)
 
 
+@api.post("/fichas")
+def criar():
+    """Create via API: 201 + Location (contrato REST da Unidade 5). Só admin."""
+    from app import emitir_ficha
+    u = _usuario()
+    if u.perfil != "admin":
+        return {"erro": "só o administrativo emite fichas"}, 403
+    try:
+        f = emitir_ficha(request.get_json(silent=True) or {}, u)
+    except servicos.RegraNegocioError as e:
+        return {"erro": str(e)}, 400
+    return ficha_json(f), 201, {"Location": f"/api/v1/fichas/{f.id}"}
+
+
+@api.delete("/fichas/<int:ficha_id>")
+def excluir(ficha_id):
+    """Delete via API: 204; ficha que já saiu → 409 (deve ser cancelada, não apagada)."""
+    from app import excluir_ficha
+    f = db.session.get(Ficha, ficha_id) or abort(404)
+    try:
+        excluir_ficha(f, _usuario())
+    except servicos.AcessoNegadoError as e:
+        return {"erro": str(e)}, 403
+    except servicos.RegraNegocioError as e:
+        return {"erro": str(e)}, 409
+    return "", 204
+
+
 @api.get("/resumo")
 def resumo():
     """Contagem por estado e frete a receber: alimenta o painel (tela que consome a API)."""

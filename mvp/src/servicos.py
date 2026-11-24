@@ -151,6 +151,18 @@ def validar_baixa(estado: str, frete_pago: bool, perfil: str) -> None:
         raise RegraNegocioError("Só se dá baixa em ficha concluída (entregue, coletada ou retirada).")
 
 
+def validar_alteracao(estado: str, perfil: str, acao: str = "editar") -> None:
+    """CRUD com regra de domínio (Unidade 5): só o admin edita ou exclui, e só ficha PENDENTE.
+
+    Ficha que já saiu para a rua tem histórico e pode ter frete a receber: não some nem muda de
+    dados — o caminho é CANCELADO (rastreável), como a OS aprovada que “não pode simplesmente desaparecer”.
+    """
+    if perfil != "admin":
+        raise AcessoNegadoError(f"Só o administrativo pode {acao} fichas.")
+    if estado != PENDENTE:
+        raise RegraNegocioError(f"Só é possível {acao} ficha PENDENTE; esta está {estado}. Use CANCELADO.")
+
+
 def validar_senha(senha: str) -> None:
     """OWASP A07: senha mínima de 10 caracteres, com letras e números."""
     if not senha or len(senha) < 10:

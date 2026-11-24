@@ -102,6 +102,61 @@ def aplicar_transicao(ficha, destino, usuario):
     return ficha
 
 
+def _ler_dados_ficha(dados):
+    """Converte formulário/JSON em parâmetros validados pela regra pura. Levanta RegraNegocioError."""
+    try:
+        valor = float(dados.get("valor_frete") or 0)
+    except (TypeError, ValueError):
+        raise servicos.RegraNegocioError("Valor do frete inválido.")
+    try:
+        cliente_id = int(dados.get("cliente_id")) if dados.get("cliente_id") not in (None, "") else None
+    except (TypeError, ValueError):
+        cliente_id = None
+    if cliente_id is not None and db.session.get(Cliente, cliente_id) is None:
+        cliente_id = None
+    tipo, direcao = dados.get("tipo"), dados.get("direcao")
+    destinatario = str(dados.get("destinatario") or "")
+    servicos.validar_ficha(tipo, direcao, cliente_id, destinatario, valor)
+    return dict(tipo=tipo, direcao=direcao, cliente_id=cliente_id, destinatario=destinatario.strip(),
+                destinatario_telefone=dados.get("destinatario_telefone") or None,
+                cidade=dados.get("cidade") or None, valor_frete=valor)
+
+
+def proximo_numero_da(direcao):
+    maior = db.session.query(db.func.max(Ficha.numero)).filter_by(direcao=direcao).scalar()
+    return servicos.proximo_numero(maior)
+
+
+def emitir_ficha(dados, usuario):
+    """Create do CRUD (tela e API usam a mesma função)."""
+    campos = _ler_dados_ficha(dados)
+    ficha = Ficha(numero=proximo_numero_da(campos["direcao"]), status=servicos.estado_inicial(), **campos)
+    db.session.add(ficha)
+    db.session.flush()
+    db.session.add(HistoricoStatus(ficha_id=ficha.id, de=None, para=ficha.status, usuario_id=usuario.id))
+    db.session.commit()
+    return ficha
+
+
+def atualizar_ficha(ficha, dados):
+    """Update do CRUD: só ficha PENDENTE (validado antes). Mudar de direção gera número novo na outra sequência."""
+    campos = _ler_dados_ficha(dados)
+    if campos["direcao"] != ficha.direcao:
+        ficha.numero = proximo_numero_da(campos["direcao"])
+    for nome, valor in campos.items():
+        setattr(ficha, nome, valor)
+    db.session.commit()
+    return ficha
+
+
+def excluir_ficha(ficha, usuario):
+    """Delete do CRUD com regra de domínio: só admin, só PENDENTE (senão, cancelar)."""
+    servicos.validar_alteracao(ficha.status, usuario.perfil, "excluir")
+    HistoricoStatus.query.filter_by(ficha_id=ficha.id).delete()
+    db.session.delete(ficha)
+    db.session.commit()
+
+
 # ----------------------------------------------------------------- hooks
 def registrar_hooks(app):
     @app.before_request
@@ -193,30 +248,43 @@ def registrar_rotas(app):
         clientes = Cliente.query.order_by(Cliente.nome).all()
         if request.method == "POST":
             try:
-                try:
-                    valor = float(request.form.get("valor_frete") or 0)
-                except ValueError:
-                    raise servicos.RegraNegocioError("Valor do frete inválido.")
-                cliente_id = request.form.get("cliente_id", type=int)
-                if cliente_id is not None and db.session.get(Cliente, cliente_id) is None:
-                    cliente_id = None
-                tipo, direcao = request.form.get("tipo"), request.form.get("direcao")
-                servicos.validar_ficha(tipo, direcao, cliente_id, request.form.get("destinatario", ""), valor)
-                maior = db.session.query(db.func.max(Ficha.numero)).filter_by(direcao=direcao).scalar()
-                ficha = Ficha(numero=servicos.proximo_numero(maior), tipo=tipo, direcao=direcao,
-                              status=servicos.estado_inicial(), destinatario=request.form["destinatario"].strip(),
-                              destinatario_telefone=request.form.get("destinatario_telefone"),
-                              cidade=request.form.get("cidade"), valor_frete=valor, cliente_id=cliente_id)
-                db.session.add(ficha)
-                db.session.flush()
-                db.session.add(HistoricoStatus(ficha_id=ficha.id, de=None, para=ficha.status,
-                                               usuario_id=usuario_atual().id))
-                db.session.commit()
+                ficha = emitir_ficha(request.form, usuario_atual())
                 flash(f"Ficha {ficha.numero} emitida.")
                 return redirect(url_for("detalhe", ficha_id=ficha.id))
             except servicos.RegraNegocioError as e:
                 flash(str(e))
-        return render_template("ficha_form.html", clientes=clientes)
+        return render_template("ficha_form.html", clientes=clientes, ficha=None)
+
+    @app.route("/fichas/<int:ficha_id>/editar", methods=["GET", "POST"])
+    @perfil_requerido("admin")
+    def editar(ficha_id):
+        ficha = db.session.get(Ficha, ficha_id) or abort(404)
+        try:
+            servicos.validar_alteracao(ficha.status, usuario_atual().perfil, "editar")
+        except servicos.RegraNegocioError as e:
+            flash(str(e))
+            return redirect(url_for("detalhe", ficha_id=ficha.id))
+        if request.method == "POST":
+            try:
+                atualizar_ficha(ficha, request.form)
+                flash(f"Ficha {ficha.numero} atualizada.")
+                return redirect(url_for("detalhe", ficha_id=ficha.id))
+            except servicos.RegraNegocioError as e:
+                db.session.rollback()
+                flash(str(e))
+        return render_template("ficha_form.html", clientes=Cliente.query.order_by(Cliente.nome).all(), ficha=ficha)
+
+    @app.post("/fichas/<int:ficha_id>/excluir")
+    @perfil_requerido("admin")
+    def excluir(ficha_id):
+        ficha = db.session.get(Ficha, ficha_id) or abort(404)
+        try:
+            excluir_ficha(ficha, usuario_atual())
+            flash(f"Ficha {ficha.numero} excluída.")
+            return redirect(url_for("listar"))
+        except servicos.RegraNegocioError as e:
+            flash(str(e))
+            return redirect(url_for("detalhe", ficha_id=ficha.id))
 
     @app.get("/fichas/<int:ficha_id>")
     def detalhe(ficha_id):

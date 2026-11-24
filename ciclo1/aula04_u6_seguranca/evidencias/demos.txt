@@ -1,0 +1,84 @@
+...\Projeto_Integrador_Carrex\ciclo1\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+[API nao detectada na porta 8000 - usando a aplicacao interna]
+
+
+==============================================================
+  SQL Injection na BUSCA de servicos
+==============================================================
+  Payload digitado no campo de busca:  ' OR '1'='1
+
+  ANTES (rota vulneravel /lab):
+   3 servicos retornaram (o filtro foi ignorado!)
+     SQL montado: SELECT nome, descricao, tag FROM servicos WHERE nome LIKE '%' OR '1'='1%'
+
+  DEPOIS (rota segura do projeto):
+   0 servicos retornaram (lista vazia [] - ataque bloqueado)
+     SQL usado:   SELECT ... WHERE nome LIKE ?   (parametro: '%\' OR \'1\'=\'1%')
+
+  O que aprendemos: a entrada do usuario e um VALOR (?), nunca parte da instrucao SQL.
+--------------------------------------------------------------
+
+==============================================================
+  SQL Injection no LOGIN do prestador
+==============================================================
+  Login tentado:  usuario = admin' --   senha = qualquer
+
+  ANTES (rota vulneravel /lab):
+   autenticado = True  (entrou como admin SEM a senha!)
+     SQL montado: SELECT usuario, papel FROM usuarios WHERE usuario='admin' --' AND senha='qualquer'
+
+  DEPOIS (rota segura do projeto):
+   HTTP 401  (401 = credenciais invalidas - bypass bloqueado)
+
+  O que aprendemos: parametrizacao + hash de senha atuam juntos: o '--' deixa de ter efeito.
+--------------------------------------------------------------
+
+==============================================================
+  XSS no cartao de servico
+==============================================================
+  Descricao maliciosa cadastrada:
+   <img src=x onerror=alert('roubei o cookie')>
+
+  ANTES (rota vulneravel /lab):
+   com innerHTML o navegador EXECUTA o codigo:
+   card.innerHTML = '<p>' + descricao + '</p>'  ->  alert() dispara
+
+  DEPOIS (rota segura do projeto):
+   com textContent o navegador MOSTRA como texto (nao executa):
+   p.textContent = descricao  ->  aparece literalmente: &lt;img src=x onerror=alert(&#x27;roubei o cookie&#x27;)&gt;
+
+  O que aprendemos: HTML vindo de dados nao confiaveis deve ser TEXTO, nunca codigo.
+--------------------------------------------------------------
+
+==============================================================
+  CSRF na alteracao de cadastro
+==============================================================
+  Um site malicioso tenta trocar o e-mail do prestador logado.
+
+  ANTES (rota vulneravel /lab):
+   POST /perfil SEM token  ->  HTTP 403 (403 = bloqueado)
+
+  DEPOIS (rota segura do projeto):
+   POST /perfil COM token valido  ->  HTTP 200 (200 = aceito)
+
+  O que aprendemos: a sessao diz QUEM enviou; o token prova que a acao foi INTENCIONAL.
+--------------------------------------------------------------
+
+==============================================================
+  Senha guardada como HASH (nunca em texto)
+==============================================================
+
+  ANTES (rota vulneravel /lab):
+   se a senha fosse salva em texto:  admin | SenhaDidatica@123  (vaza tudo)
+
+  DEPOIS (rota segura do projeto):
+   salva como hash com sal (dois hashes da MESMA senha sao diferentes):
+     hash 1: a072938e7f6d0a78d6f7f0b311b39e44$99c1f145784c465...
+     hash 2: 6944c9a9edab3ff4c095ecca9c99a77f$640a8d556b777c0...
+     verificacao da senha correta: True
+
+  O que aprendemos: hash com sal nao e reversivel; o sal evita hashes iguais para senhas iguais.
+--------------------------------------------------------------
+
+Fim do roteiro. Rode  python -m pytest -q  para a regressao verde.

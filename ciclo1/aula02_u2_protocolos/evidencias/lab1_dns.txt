@@ -1,0 +1,19 @@
+> nslookup gov.br
+Não é resposta autoritativa:
+Servidor:  UnKnown
+Address:  [IP-OCULTO]
+
+Nome:    gov.br
+Addresses:  2804:151:3:2:161:148:164:31
+	  161.148.164.31
+
+
+> Resolve-DnsName gov.br
+
+Name   Type TTL   Section IPAddress                  
+----   ---- ---   ------- ---------                  
+gov.br AAAA 16173 Answer  2804:151:3:2:161:148:164:31
+gov.br A    12430 Answer  161.148.164.31             
+
+
+
