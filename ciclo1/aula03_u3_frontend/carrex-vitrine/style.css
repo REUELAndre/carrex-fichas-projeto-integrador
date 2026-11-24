@@ -1,11 +1,11 @@
 /* Sprint 1: reset e identidade */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-:root { --azul: #1f3a5f; --fundo: #f5f6f8; --cartao: #fff; --texto: #1d2330; --borda: #d9dde3; }
+:root { --azul: #1f3a5f; --fundo: #f5f6f8; --cartao: #fff; --texto: #1d2330; --borda: #d9dde3; --suave: #555c69; }
 body { font-family: system-ui, "Segoe UI", Roboto, sans-serif; background: var(--fundo); color: var(--texto); }
 header { background: var(--azul); color: #fff; text-align: center; padding: 1.6rem 1rem; }
 header h1 { font-size: 1.7rem; }
 main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
-footer { text-align: center; padding: 1rem; color: #777; font-size: .85rem; }
+footer { text-align: center; padding: 1rem; color: var(--suave); font-size: .85rem; }
 
 /* Sprint 2: grade responsiva — colunas nascem e somem conforme a largura */
 .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
@@ -23,7 +23,7 @@ header button { margin-top: .8rem; border-color: #fff; }
 #favoritos h2 { font-size: 1rem; margin-bottom: .3rem; }
 #lista-favoritos { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
 #lista-favoritos li { background: #fff4d6; padding: .15rem .6rem; border-radius: 10px; font-size: .85rem; }
-#lista-favoritos li.vazio { background: none; color: #777; }
+#lista-favoritos li.vazio { background: none; color: var(--suave); }
 .erro { margin-top: 1rem; background: #fde2d6; border: 1px solid #e8a07f; padding: .6rem; border-radius: 6px; }
-body.escuro { --fundo: #12161d; --cartao: #1c222c; --texto: #e7eaf0; --borda: #2e3644; }
+body.escuro { --fundo: #12161d; --cartao: #1c222c; --texto: #e7eaf0; --borda: #2e3644; --suave: #aeb6c4; }
 body.escuro button { background: var(--cartao); color: var(--texto); }
