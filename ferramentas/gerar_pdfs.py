@@ -1,10 +1,10 @@
-"""Gera um PDF por entrega parcial (EP1..EP4) a partir do Book.
+"""Gera um PDF por mês (outubro, novembro, dezembro) com as atividades do Projeto Integrador, a partir do Book.
 
 Uso (na pasta Projeto_Integrador_Carrex, com o venv do mvp):
     python -m pip install markdown
     python ferramentas/gerar_pdfs.py
 
-Saída: ../Entregas_PDF/EP1_....pdf etc. Usa o Microsoft Edge (ou Chrome) em modo headless.
+Saída: ../Atividades_Mensais_PDF/01_Outubro_2026_Atividades.pdf etc. Usa o Microsoft Edge (ou Chrome) em modo headless.
 Diagramas Mermaid são desenhados no navegador antes da impressão.
 """
 import base64
@@ -19,7 +19,7 @@ import markdown
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 BOOK = RAIZ / "book"
 EVID = RAIZ / "evidencias"
-SAIDA = RAIZ.parent / "Entregas_PDF"
+SAIDA = RAIZ.parent / "Atividades_Mensais_PDF"
 TMP = RAIZ / "ferramentas" / "_html"
 MERMAID_URL = "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"
 NAVEGADORES = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
@@ -110,40 +110,55 @@ def capa(ep, titulo, data, conteudo):
     return f"""<div class="capa">
 <div class="tag">DESENVOLVIMENTO DE SISTEMAS · CEUB · 2026/2 · PROJETO INTEGRADOR</div>
 <h1>{ep} — {titulo}</h1>
-<div class="sub">Carrex Fichas · entrega de {data}</div>
+<div class="sub">Carrex Fichas · atividades de {data}</div>
 <table>{linhas}
 <tr><th>Equipe</th><td>[preencher nomes e matrículas]</td></tr>
 <tr><th>Professor</th><td>Uender Amaral</td></tr></table>
 </div>"""
 
 
-def montar(ep):
+def cronograma(linhas):
+    """Tabela 'atividades do mês' (data · aula · atividade · onde está neste PDF)."""
+    md = "# Atividades do mês\n\n| Data | Aula | Atividade | Evidência neste documento |\n|---|---|---|---|\n"
+    return md + "\n".join(f"| {a} | {b} | {c} | {d} |" for a, b, c, d in linhas)
+
+
+def montar(mes):
     f16 = ler("16_Registro_Incrementos.md")
-    if ep == 1:
-        c = capa("EP1", "Book v1", "20/10/2026", [
-            ("Conteúdo", "Problema, hipóteses, roteiro de incrementos, histórias e DoD"),
-            ("Fichas", "1 a 10 (Ciclo 1), 11, 12 e 13")])
-        md = "\n\n".join([ler("01_Ciclo1_Fichas_01_a_10.md"), ler("11_Hipoteses.md"),
-                          ler("12_Incrementos_DoD.md"), ler("13_Historias.md")])
-        return c, md, ""
-    if ep == 2:
-        c = capa("EP2", "Incremento 1 + Book v2", "10/11/2026", [
-            ("Conteúdo", "Modelo de dados, máquina de estados, arquitetura, ADRs e Incremento 1"),
-            ("Fichas", "14, 15 e 16 (Incremento 1)"), ("Versão", "tag Git inc1 · 13 testes")])
+    if mes == "outubro":
+        c = capa("Outubro/2026", "Do problema ao modelo", "06/10 a 27/10/2026", [
+            ("Conteúdo", "Fichas do Ciclo 1, hipóteses, incrementos e DoD, histórias, modelo de dados e máquina de estados"),
+            ("Fichas", "1 a 10, 11, 12, 13 e 14"),
+            ("Entrega do mês", "EP1 — Book v1 (20/10)")])
         md = "\n\n".join([
-            ler("14_Modelo_Estados.md"), ler("15_Arquitetura_ADRs.md"),
-            cabecalho_ficha(f16) + "\n\n" + secao(f16, "Incremento 1"),
-            "## Evidência — saída do pytest no Incremento 1\n\n" + saida_pytest("pytest_inc1.txt"),
+            cronograma([
+                ("06/10", "10", "Jornada do Conhecimento: Fichas 11 e 12 iniciadas", "Fichas 11 e 12"),
+                ("13/10", "—", "Sem aula (Dia do Professor); prazo para definir o projeto até 20/10", "Fichas 1 a 10"),
+                ("20/10", "11", "Das hipóteses às histórias — **EP1: Book v1**", "Fichas 1–13"),
+                ("27/10", "12", "Modelo de dados e máquina de estados", "Ficha 14"),
+            ]),
+            ler("01_Ciclo1_Fichas_01_a_10.md"), ler("11_Hipoteses.md"),
+            ler("12_Incrementos_DoD.md"), ler("13_Historias.md"), ler("14_Modelo_Estados.md"),
         ])
         return c, md, ""
-    if ep == 3:
-        c = capa("EP3", "Incremento 2 + validação + Book v3", "24/11/2026", [
-            ("Conteúdo", "Máquina de estados, acesso por papel, segurança OWASP e roteiro de validação"),
-            ("Fichas", "16 (Incremento 2), 17 e 18"), ("Versão", "tag Git inc2 · 56 testes")])
+    if mes == "novembro":
+        c = capa("Novembro/2026", "Arquitetura, Incrementos 1 e 2 e validação", "03/11 a 24/11/2026", [
+            ("Conteúdo", "Arquitetura e ADRs, Incremento 1, plano de testes e segurança OWASP, validação com usuário, Incremento 2"),
+            ("Fichas", "15, 16 (Incrementos 1 e 2), 17 e 18"),
+            ("Entregas do mês", "EP2 — Incremento 1 + Book v2 (10/11) · EP3 — Incremento 2 + validação + Book v3 (24/11)"),
+            ("Versões", "tag Git inc1 (13 testes) · tag Git inc2 (56 testes)")])
         md = "\n\n".join([
-            cabecalho_ficha(f16) + "\n\n" + secao(f16, "Incremento 2"),
+            cronograma([
+                ("03/11", "13", "Arquitetura em camadas, ADR e repositório do incremento", "Ficha 15"),
+                ("10/11", "14", "Incremento 1: construir, testar e decidir — **EP2**", "Ficha 16 (Inc. 1), pytest inc1"),
+                ("17/11", "15", "Validação com o usuário: protótipo, teste e aprendizado", "Ficha 18"),
+                ("24/11", "16", "Incremento 2: correção e acesso por papel — **EP3**", "Fichas 16 (Inc. 2) e 17, pytest inc2, prints"),
+            ]),
+            ler("15_Arquitetura_ADRs.md"),
+            cabecalho_ficha(f16) + "\n\n" + secao(f16, "Incremento 1") + "\n\n" + secao(f16, "Incremento 2"),
+            "# Evidência — saída do pytest no Incremento 1 (10/11)\n\n" + saida_pytest("pytest_inc1.txt"),
             ler("17_Testes.md"), ler("18_Validacao.md"),
-            "# Evidências do Incremento 2\n\n## Saída do pytest\n\n" + saida_pytest("pytest_inc2.txt"),
+            "# Evidências do Incremento 2 (24/11)\n\n## Saída do pytest\n\n" + saida_pytest("pytest_inc2.txt"),
         ])
         extra = ("<h2>Acesso por papel na prática</h2>"
                  + imagem("04_lista_fichas_motorista.jpg", "Motorista João vê só as fichas da própria rota.")
@@ -151,12 +166,18 @@ def montar(ep):
                  + imagem("05_motorista_403_clientes.jpg", "Motorista tentando abrir /clientes: HTTP 403.")
                  + imagem("03_detalhe_ficha_admin.jpg", "Admin: todas as transições válidas, vínculo de rota, baixa e histórico."))
         return c, md, extra
-    if ep == 4:
-        c = capa("EP4", "Book final + release v1.0", "08/12/2026", [
-            ("Conteúdo", "Incremento 3 (API e painel), guia de reprodução, retrospectiva, pitch e release"),
-            ("Fichas", "16 (Incremento 3), 19 e 20 + README e notas da versão"),
+    if mes == "dezembro":
+        c = capa("Dezembro/2026", "Incremento 3, release v1.0 e Demo Day", "01/12 a 15/12/2026", [
+            ("Conteúdo", "Incremento 3 (API e painel), guia de reprodução, retrospectiva, pitch, README e notas da versão"),
+            ("Fichas", "16 (Incremento 3), 19 e 20"),
+            ("Entregas do mês", "EP4 — Book final + release v1.0 (08/12) · Demo Day (15/12)"),
             ("Versão", "tag Git v1.0 · 69 testes")])
         md = "\n\n".join([
+            cronograma([
+                ("01/12", "17", "AV2 — avaliação regimental (alternativa: 08/12)", "—"),
+                ("08/12", "18", "Incremento 3: API, release v1.0 e teste de reprodutibilidade — **EP4**", "Fichas 16 (Inc. 3) e 19, pytest v1.0, prints"),
+                ("15/12", "19", "Demo Day: defesa do Book e do MVP", "Ficha 20 e roteiro de apresentação"),
+            ]),
             cabecalho_ficha(f16) + "\n\n" + secao(f16, "Incremento 3") + "\n\n" + secao(f16, "Registro da", "## "),
             ler("19_Guia_Reproducao.md"), ler("20_Retrospectiva_Pitch.md"),
             "# README do repositório\n\n" + (RAIZ / "README.md").read_text(encoding="utf-8").split("\n", 1)[1],
@@ -168,11 +189,11 @@ def montar(ep):
                  + imagem("02_lista_fichas_admin.jpg", "Lista de fichas do admin, com estado, rota e frete.")
                  + imagem("01_painel_api_admin.jpg", "Painel: totais e ações rápidas carregados só pela API /api/v1."))
         return c, md, extra
-    raise ValueError(ep)
+    raise ValueError(mes)
 
 
-NOMES = {1: "EP1_Book_v1_20-10", 2: "EP2_Incremento1_Book_v2_10-11",
-         3: "EP3_Incremento2_Validacao_Book_v3_24-11", 4: "EP4_Book_Final_Release_v1.0_08-12"}
+NOMES = {"outubro": "01_Outubro_2026_Atividades", "novembro": "02_Novembro_2026_Atividades",
+         "dezembro": "03_Dezembro_2026_Atividades"}
 
 
 def main():
