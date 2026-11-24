@@ -1,4 +1,4 @@
-"""Gera um PDF por mês (outubro, novembro, dezembro) com as atividades do Projeto Integrador, a partir do Book.
+"""Gera um PDF por mês (agosto a dezembro) com as atividades do Projeto Integrador, a partir do Book.
 
 Uso (na pasta Projeto_Integrador_Carrex, com o venv do mvp):
     python -m pip install markdown
@@ -93,9 +93,23 @@ def md_html(texto):
 
 
 def imagem(nome, legenda):
-    dados = base64.b64encode((EVID / "prints" / nome).read_bytes()).decode()
+    caminho = (EVID / "prints" / nome) if "/" not in nome else (RAIZ / nome)
+    dados = base64.b64encode(caminho.read_bytes()).decode()
     return (f'<div class="print"><img src="data:image/jpeg;base64,{dados}">'
             f"<p>{legenda}</p></div>")
+
+
+def ler_ciclo1(caminho):
+    """Lê um registro da pasta ciclo1/ (atividades de agosto e setembro)."""
+    return (RAIZ / "ciclo1" / caminho).read_text(encoding="utf-8")
+
+
+def bloco_arquivo(caminho, linguagem="", ultimas=None):
+    """Mostra o conteúdo de um arquivo de código/evidência do ciclo1 dentro do PDF."""
+    linhas = (RAIZ / "ciclo1" / caminho).read_text(encoding="utf-8", errors="replace").splitlines()
+    if ultimas:
+        linhas = linhas[-ultimas:]
+    return f"**`ciclo1/{caminho}`**\n\n```{linguagem}\n" + "\n".join(linhas) + "\n```"
 
 
 def saida_pytest(arquivo, ultimas=None):
@@ -123,22 +137,75 @@ def cronograma(linhas):
     return md + "\n".join(f"| {a} | {b} | {c} | {d} |" for a, b, c, d in linhas)
 
 
+NOTA_DATAS = ("> As aulas do Ciclo 1 não trazem data impressa. As datas são as terças-feiras da sequência de aulas, "
+              "contadas para trás a partir da Aula 10 (06/10/2026). Elas batem com as datas dos pacotes do professor: "
+              "Conecta Bairro de 06 a 10/08, docker-html de 18/08 e laboratório de segurança de 25/08.")
+
+
 def montar(mes):
     f16 = ler("16_Registro_Incrementos.md")
+    if mes == "agosto":
+        c = capa("Agosto/2026", "Ciclo 1 — Construir: web, protocolos, front-end e segurança", "04/08 a 25/08/2026", [
+            ("Conteúdo", "Página inicial, laboratórios de protocolos (AV1), 8 sprints de front-end e laboratório de segurança — tudo aplicado ao Carrex"),
+            ("Unidades", "U1 · U2 · U3 · U6"),
+            ("Pasta", "Projeto_Integrador_Carrex/ciclo1/aula01 … aula04")])
+        md = "\n\n".join([
+            cronograma([
+                ("04/08", "1", "U1 — Introdução ao Dev Web: página de identificação, DevTools, 1º commit", "Seção Aula 1"),
+                ("11/08", "2", "U2 — Protocolos da Web: DNS, TCP/IP, HTTP, REST — **AV1**", "Relatório de 5 requisições, mini-cliente, 4 laboratórios"),
+                ("18/08", "3", "U3 — Front-end em 8 sprints (Conecta Bairro → vitrine Carrex)", "Registro dos sprints + prints"),
+                ("25/08", "4", "U6 — Segurança em Aplicações Web (laboratório ANTES/DEPOIS)", "Laboratório executado + matriz no Carrex"),
+            ]) + "\n\n" + NOTA_DATAS,
+            "# " + ler_ciclo1("aula01_u1_pagina_inicial/README.md").split("\n", 1)[0].lstrip("# ") + "\n\n"
+            + ler_ciclo1("aula01_u1_pagina_inicial/README.md").split("\n", 1)[1],
+            ler_ciclo1("aula02_u2_protocolos/RELATORIO_U2_Protocolos.md"),
+            "## Saída completa dos laboratórios\n\n" + bloco_arquivo("aula02_u2_protocolos/evidencias/lab1_dns.txt")
+            + "\n\n" + bloco_arquivo("aula02_u2_protocolos/evidencias/lab2_tcpip.txt")
+            + "\n\n" + bloco_arquivo("aula02_u2_protocolos/evidencias/lab3_http.txt")
+            + "\n\n" + bloco_arquivo("aula02_u2_protocolos/evidencias/requisicoes_bruto.txt"),
+            "## Código do mini-cliente\n\n" + bloco_arquivo("aula02_u2_protocolos/mini_cliente_api.py", "python"),
+            ler_ciclo1("aula03_u3_frontend/SPRINTS_U3_Frontend.md"),
+        ])
+        extra_u3 = ("<h2>Evidências dos sprints (vitrine Carrex)</h2>"
+                    + imagem("ciclo1/aula03_u3_frontend/evidencias/sprint2_grade_responsiva_celular.jpg", "Sprint 2 — grade responsiva no celular (1 coluna).")
+                    + imagem("ciclo1/aula03_u3_frontend/evidencias/sprint3_busca_tema_escuro.jpg", "Sprint 3 — busca “anapolis” (1 de 6) e tema escuro.")
+                    + imagem("ciclo1/aula03_u3_frontend/evidencias/sprint4_erro_tratado.jpg", "Sprint 4 — falha da fonte de dados comunicada ao usuário.")
+                    + imagem("ciclo1/aula03_u3_frontend/evidencias/sprint6_dados_vindos_da_api.jpg", "Sprint 6 — catálogo vindo da API FastAPI (GET /servicos 200)."))
+        seg = md_html(ler_ciclo1("aula04_u6_seguranca/MATRIZ_U6_Seguranca.md") + "\n\n"
+                      + bloco_arquivo("aula04_u6_seguranca/evidencias/demos.txt"))
+        return c, md, extra_u3 + seg
+    if mes == "setembro":
+        c = capa("Setembro/2026", "Full stack, revisão do Ciclo 1 e da ideia ao projeto", "01/09 a 29/09/2026", [
+            ("Conteúdo", "Arquitetura e full stack (OS_OFB → CRUD do Carrex), revisão conclusiva, Caderno de Dinâmicas (Fichas 1 a 10)"),
+            ("Unidades / aulas", "U4 · U5 · Revisão Conclusiva · Aula 7 · Aulas 8–9"),
+            ("Pasta", "ciclo1/aula05, ciclo1/aula06 e book/01_Ciclo1_Fichas_01_a_10.md")])
+        md = "\n\n".join([
+            cronograma([
+                ("01/09", "5", "U4/U5 — Arquitetura e Full Stack com persistência (OS_OFB)", "Registro U4/U5 + CRUD do Carrex"),
+                ("08/09", "6", "Revisão Conclusiva do Ciclo 1 e abertura do projeto", "Registro da revisão"),
+                ("15/09", "7", "Da ideia ao projeto — Caderno de Dinâmicas", "Fichas 1 a 8"),
+                ("22/09 e 29/09", "8–9", "Fichas 1–10: laboratório (repositório) e fechamento", "Fichas 9 e 10"),
+            ]) + "\n\n" + NOTA_DATAS,
+            ler_ciclo1("aula05_u4u5_fullstack/REGISTRO_U4_U5_FullStack.md"),
+            bloco_arquivo("aula05_u4u5_fullstack/evidencias/os_ofb_pytest.txt") + "\n\n"
+            + bloco_arquivo("aula05_u4u5_fullstack/evidencias/carrex_test_crud.txt"),
+            ler_ciclo1("aula06_revisao_conclusiva/REGISTRO_Revisao_Conclusiva.md"),
+            ler("01_Ciclo1_Fichas_01_a_10.md"),
+        ])
+        return c, md, ""
     if mes == "outubro":
-        c = capa("Outubro/2026", "Do problema ao modelo", "06/10 a 27/10/2026", [
-            ("Conteúdo", "Fichas do Ciclo 1, hipóteses, incrementos e DoD, histórias, modelo de dados e máquina de estados"),
-            ("Fichas", "1 a 10, 11, 12, 13 e 14"),
+        c = capa("Outubro/2026", "Ciclo 2 — hipóteses, histórias e modelo", "06/10 a 27/10/2026", [
+            ("Conteúdo", "Hipóteses, incrementos e DoD, histórias, modelo de dados e máquina de estados"),
+            ("Fichas", "11, 12, 13 e 14 (as Fichas 1 a 10 estão no PDF de setembro)"),
             ("Entrega do mês", "EP1 — Book v1 (20/10)")])
         md = "\n\n".join([
             cronograma([
                 ("06/10", "10", "Jornada do Conhecimento: Fichas 11 e 12 iniciadas", "Fichas 11 e 12"),
-                ("13/10", "—", "Sem aula (Dia do Professor); prazo para definir o projeto até 20/10", "Fichas 1 a 10"),
-                ("20/10", "11", "Das hipóteses às histórias — **EP1: Book v1**", "Fichas 1–13"),
+                ("13/10", "—", "Sem aula (Dia do Professor); prazo para definir o projeto até 20/10", "—"),
+                ("20/10", "11", "Das hipóteses às histórias — **EP1: Book v1** (Fichas 1–13)", "Ficha 13 + Fichas 1–10 no PDF de setembro"),
                 ("27/10", "12", "Modelo de dados e máquina de estados", "Ficha 14"),
             ]),
-            ler("01_Ciclo1_Fichas_01_a_10.md"), ler("11_Hipoteses.md"),
-            ler("12_Incrementos_DoD.md"), ler("13_Historias.md"), ler("14_Modelo_Estados.md"),
+            ler("11_Hipoteses.md"), ler("12_Incrementos_DoD.md"), ler("13_Historias.md"), ler("14_Modelo_Estados.md"),
         ])
         return c, md, ""
     if mes == "novembro":
@@ -171,7 +238,7 @@ def montar(mes):
             ("Conteúdo", "Incremento 3 (API e painel), guia de reprodução, retrospectiva, pitch, README e notas da versão"),
             ("Fichas", "16 (Incremento 3), 19 e 20"),
             ("Entregas do mês", "EP4 — Book final + release v1.0 (08/12) · Demo Day (15/12)"),
-            ("Versão", "tag Git v1.0 · 69 testes")])
+            ("Versões", "tag Git v1.0 (69 testes) · v1.1 com CRUD completo (90 testes)")])
         md = "\n\n".join([
             cronograma([
                 ("01/12", "17", "AV2 — avaliação regimental (alternativa: 08/12)", "—"),
@@ -182,7 +249,7 @@ def montar(mes):
             ler("19_Guia_Reproducao.md"), ler("20_Retrospectiva_Pitch.md"),
             "# README do repositório\n\n" + (RAIZ / "README.md").read_text(encoding="utf-8").split("\n", 1)[1],
             "# Notas da versão\n\n" + (RAIZ / "CHANGELOG.md").read_text(encoding="utf-8").split("\n", 1)[1],
-            "# Evidências da release v1.0\n\n## Saída do pytest (final)\n\n" + saida_pytest("pytest_v1.0.txt", 80),
+            "# Evidências da release (v1.0 → v1.1)\n\n## Saída do pytest (final, v1.1)\n\n" + saida_pytest("pytest_v1.1.txt", 100),
         ])
         extra = ("<h2>Telas da versão 1.0</h2>"
                  + imagem("00_login.jpg", "Tela de login (POST com token CSRF).")
@@ -192,8 +259,9 @@ def montar(mes):
     raise ValueError(mes)
 
 
-NOMES = {"outubro": "01_Outubro_2026_Atividades", "novembro": "02_Novembro_2026_Atividades",
-         "dezembro": "03_Dezembro_2026_Atividades"}
+NOMES = {"agosto": "01_Agosto_2026_Atividades", "setembro": "02_Setembro_2026_Atividades",
+         "outubro": "03_Outubro_2026_Atividades", "novembro": "04_Novembro_2026_Atividades",
+         "dezembro": "05_Dezembro_2026_Atividades"}
 
 
 def main():
