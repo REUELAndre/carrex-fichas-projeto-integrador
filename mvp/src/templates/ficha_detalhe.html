@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Ficha {{ ficha.numero }} · {{ ficha.direcao }} <span class="estado estado-{{ ficha.status|lower }}">{{ ficha.status }}</span></h1>
+
+<dl class="dados">
+  <dt>Tipo</dt><dd>{{ ficha.tipo }}</dd>
+  <dt>Cliente</dt><dd>{{ ficha.cliente.nome }}</dd>
+  <dt>Destinatário</dt><dd>{{ ficha.destinatario }}{% if ficha.destinatario_telefone and usuario.perfil != 'cliente' %} · {{ ficha.destinatario_telefone }}{% endif %}</dd>
+  <dt>Cidade</dt><dd>{{ ficha.cidade or '—' }}</dd>
+  <dt>Rota</dt><dd>{{ ficha.rota.descricao ~ ' (' ~ ficha.rota.data.strftime('%d/%m/%Y') ~ ')' if ficha.rota else '—' }}</dd>
+  <dt>Frete</dt><dd>R$ {{ '%.2f'|format(ficha.valor_frete) }} · {{ 'pago' if ficha.frete_pago else 'a receber' }}</dd>
+</dl>
+
+{% if acoes %}
+<h2>Mudar estado</h2>
+<div class="acoes">
+  {% for destino in acoes %}
+  <form method="post" action="{{ url_for('mudar_status', ficha_id=ficha.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="destino" value="{{ destino }}">
+    <button type="submit" {% if destino == 'CANCELADO' %}class="secundario"{% endif %}>{{ destino }}</button>
+  </form>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if usuario.perfil == 'admin' %}
+<h2>Administração</h2>
+<div class="acoes">
+  <form method="post" action="{{ url_for('vincular_rota', ficha_id=ficha.id) }}" class="linha-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <select name="rota_id">
+      <option value="">Sem rota</option>
+      {% for r in rotas %}<option value="{{ r.id }}" {% if r.id == ficha.rota_id %}selected{% endif %}>{{ r.data.strftime('%d/%m') }} · {{ r.descricao }} · {{ r.motorista.nome }}</option>{% endfor %}
+    </select>
+    <button type="submit" class="secundario">Vincular rota</button>
+  </form>
+  {% if not ficha.frete_pago %}
+  <form method="post" action="{{ url_for('dar_baixa', ficha_id=ficha.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="secundario">Dar baixa no frete</button>
+  </form>
+  {% endif %}
+</div>
+{% endif %}
+
+<h2>Histórico</h2>
+<table>
+  <thead><tr><th>Quando</th><th>De</th><th>Para</th><th>Quem</th></tr></thead>
+  <tbody>
+  {% for h in ficha.historico %}
+    <tr><td>{{ h.em.strftime('%d/%m/%Y %H:%M') if h.em else '' }}</td><td>{{ h.de or '—' }}</td><td>{{ h.para }}</td><td>{{ h.usuario.nome }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p><a href="{{ url_for('listar') }}">← Voltar para a lista</a></p>
+{% endblock %}

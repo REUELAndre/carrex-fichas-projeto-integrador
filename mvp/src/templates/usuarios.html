@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Usuários</h1>
+<form method="post" class="cartao linha">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Nome <input name="nome" required></label>
+  <label>E-mail <input type="email" name="email" required></label>
+  <label>Senha (10+ caracteres, letras e números) <input type="password" name="senha" required minlength="10" autocomplete="new-password"></label>
+  <label>Perfil
+    <select name="perfil">{% for p in perfis %}<option value="{{ p }}">{{ p }}</option>{% endfor %}</select>
+  </label>
+  <label>Cliente (só para perfil cliente)
+    <select name="cliente_id"><option value="">—</option>{% for c in clientes %}<option value="{{ c.id }}">{{ c.nome }}</option>{% endfor %}</select>
+  </label>
+  <button type="submit">Criar usuário</button>
+</form>
+<div class="tabela-rolavel">
+<table>
+  <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Ativo</th></tr></thead>
+  <tbody>
+  {% for u in usuarios %}
+    <tr><td>{{ u.nome }}</td><td>{{ u.email }}</td><td>{{ u.perfil }}</td><td>{{ 'sim' if u.ativo else 'não' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

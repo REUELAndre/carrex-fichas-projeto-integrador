@@ -1,19 +1,32 @@
 {% extends "base.html" %}
 {% block conteudo %}
 <h1>Fichas</h1>
+<form method="get" class="filtro">
+  <label>Estado
+    <select name="status">
+      <option value="">Todos</option>
+      {% for e in estados %}<option value="{{ e }}" {% if e == filtro %}selected{% endif %}>{{ e }}</option>{% endfor %}
+    </select>
+  </label>
+  <button type="submit" class="secundario">Filtrar</button>
+</form>
+<div class="tabela-rolavel">
 <table>
-  <thead><tr><th>Nº</th><th>Tipo</th><th>Direção</th><th>Cliente</th><th>Destinatário</th><th>Cidade</th><th>Frete</th><th>Estado</th></tr></thead>
+  <thead><tr><th>Nº</th><th>Tipo</th><th>Direção</th><th>Cliente</th><th>Destinatário</th><th>Cidade</th><th>Rota</th><th>Frete</th><th>Estado</th></tr></thead>
   <tbody>
   {% for f in fichas %}
     <tr>
-      <td>{{ f.numero }}</td><td>{{ f.tipo }}</td><td>{{ f.direcao }}</td>
+      <td><a href="{{ url_for('detalhe', ficha_id=f.id) }}">{{ f.numero }}</a></td>
+      <td>{{ f.tipo }}</td><td>{{ f.direcao }}</td>
       <td>{{ f.cliente.nome }}</td><td>{{ f.destinatario }}</td><td>{{ f.cidade or '' }}</td>
-      <td>R$ {{ '%.2f'|format(f.valor_frete) }}</td>
+      <td>{{ f.rota.descricao if f.rota else '—' }}</td>
+      <td>R$ {{ '%.2f'|format(f.valor_frete) }}{% if f.frete_pago %} ✔{% endif %}</td>
       <td><span class="estado estado-{{ f.status|lower }}">{{ f.status }}</span></td>
     </tr>
   {% else %}
-    <tr><td colspan="8">Nenhuma ficha cadastrada.</td></tr>
+    <tr><td colspan="9">Nenhuma ficha para mostrar.</td></tr>
   {% endfor %}
   </tbody>
 </table>
+</div>
 {% endblock %}

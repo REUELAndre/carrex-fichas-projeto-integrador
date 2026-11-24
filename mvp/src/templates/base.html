@@ -3,18 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>{% block titulo %}Carrex Fichas{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <header class="topo">
     <strong>Carrex Fichas</strong>
-    {% if session.get('usuario_id') %}
+    {% if usuario %}
     <nav>
       <a href="{{ url_for('listar') }}">Fichas</a>
-      <a href="{{ url_for('nova') }}">Nova ficha</a>
-      <a href="{{ url_for('clientes') }}">Clientes</a>
-      <a href="{{ url_for('logout') }}">Sair</a>
+      {% if usuario.perfil == 'admin' %}
+        <a href="{{ url_for('nova') }}">Nova ficha</a>
+        <a href="{{ url_for('clientes') }}">Clientes</a>
+        <a href="{{ url_for('rotas') }}">Rotas</a>
+        <a href="{{ url_for('usuarios') }}">Usuários</a>
+      {% endif %}
+      <span class="quem">{{ usuario.nome }} · {{ usuario.perfil }}</span>
+      <form method="post" action="{{ url_for('logout') }}" class="sair">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="link">Sair</button>
+      </form>
     </nav>
     {% endif %}
   </header>
@@ -24,5 +33,6 @@
     {% endwith %}
     {% block conteudo %}{% endblock %}
   </main>
+  {% block scripts %}{% endblock %}
 </body>
 </html>

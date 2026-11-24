@@ -25,3 +25,15 @@ button.secundario { background: #fff; color: var(--azul); border: 1px solid var(
 .acoes { display: flex; flex-wrap: wrap; gap: .4rem; }
 .acoes form { margin: 0; }
 .tabela-rolavel { overflow-x: auto; }
+.quem { opacity: .85; font-size: .85rem; }
+.sair { display: inline; margin: 0; }
+button.link { background: none; border: 0; color: #fff; padding: 0; text-decoration: underline; cursor: pointer; }
+.filtro { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; margin-bottom: 1rem; }
+.dados { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; background: #fff; border: 1px solid var(--borda); padding: 1rem; border-radius: 6px; }
+.dados dt { font-weight: 600; }
+.dados dd { margin: 0; }
+.linha-form { display: flex; flex-wrap: wrap; gap: .4rem; }
+h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem; margin-bottom: 1rem; }
+.card { background: #fff; border: 1px solid var(--borda); border-radius: 6px; padding: .8rem; }
+.card .valor { font-size: 1.6rem; font-weight: 700; }

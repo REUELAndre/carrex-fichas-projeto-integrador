@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Rotas</h1>
+{% if not motoristas %}<p class="aviso">Cadastre um usuário com perfil motorista em Usuários.</p>{% endif %}
+<form method="post" class="cartao linha">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Data <input type="date" name="data" value="{{ hoje }}"></label>
+  <label>Descrição <input name="descricao" placeholder="GYN → BSB manhã" required></label>
+  <label>Motorista
+    <select name="motorista_id">{% for m in motoristas %}<option value="{{ m.id }}">{{ m.nome }}</option>{% endfor %}</select>
+  </label>
+  <label>Ajudante
+    <select name="ajudante_id"><option value="">Sem ajudante</option>{% for a in ajudantes %}<option value="{{ a.id }}">{{ a.nome }}</option>{% endfor %}</select>
+  </label>
+  <button type="submit">Criar rota</button>
+</form>
+<div class="tabela-rolavel">
+<table>
+  <thead><tr><th>Data</th><th>Descrição</th><th>Motorista</th><th>Ajudante</th><th>Fichas</th></tr></thead>
+  <tbody>
+  {% for r in rotas %}
+    <tr><td>{{ r.data.strftime('%d/%m/%Y') }}</td><td>{{ r.descricao }}</td><td>{{ r.motorista.nome }}</td>
+        <td>{{ r.ajudante.nome if r.ajudante else '—' }}</td><td>{{ r.fichas|length }}</td></tr>
+  {% else %}
+    <tr><td colspan="5">Nenhuma rota.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

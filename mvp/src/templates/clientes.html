@@ -2,12 +2,13 @@
 {% block conteudo %}
 <h1>Clientes</h1>
 <form method="post" class="cartao linha">
-  {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <label>Nome <input name="nome" required></label>
   <label>CNPJ/CPF <input name="documento"></label>
   <label>Cidade <input name="cidade"></label>
   <button type="submit">Cadastrar</button>
 </form>
+<div class="tabela-rolavel">
 <table>
   <thead><tr><th>Nome</th><th>Documento</th><th>Cidade</th><th>Fichas</th></tr></thead>
   <tbody>
@@ -18,4 +19,5 @@
   {% endfor %}
   </tbody>
 </table>
+</div>
 {% endblock %}
