@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Entrar · Carrex Fichas{% endblock %}
+{% block conteudo %}
+<h1>Entrar</h1>
+<form method="post" class="cartao">
+  {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+  <label>E-mail <input type="email" name="email" required autofocus></label>
+  <label>Senha <input type="password" name="senha" required></label>
+  <button type="submit">Entrar</button>
+</form>
+{% endblock %}

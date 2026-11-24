@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Fichas</h1>
+<table>
+  <thead><tr><th>Nº</th><th>Tipo</th><th>Direção</th><th>Cliente</th><th>Destinatário</th><th>Cidade</th><th>Frete</th><th>Estado</th></tr></thead>
+  <tbody>
+  {% for f in fichas %}
+    <tr>
+      <td>{{ f.numero }}</td><td>{{ f.tipo }}</td><td>{{ f.direcao }}</td>
+      <td>{{ f.cliente.nome }}</td><td>{{ f.destinatario }}</td><td>{{ f.cidade or '' }}</td>
+      <td>R$ {{ '%.2f'|format(f.valor_frete) }}</td>
+      <td><span class="estado estado-{{ f.status|lower }}">{{ f.status }}</span></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="8">Nenhuma ficha cadastrada.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

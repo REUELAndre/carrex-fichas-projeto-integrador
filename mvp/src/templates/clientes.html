@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Clientes</h1>
+<form method="post" class="cartao linha">
+  {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+  <label>Nome <input name="nome" required></label>
+  <label>CNPJ/CPF <input name="documento"></label>
+  <label>Cidade <input name="cidade"></label>
+  <button type="submit">Cadastrar</button>
+</form>
+<table>
+  <thead><tr><th>Nome</th><th>Documento</th><th>Cidade</th><th>Fichas</th></tr></thead>
+  <tbody>
+  {% for c in clientes %}
+    <tr><td>{{ c.nome }}</td><td>{{ c.documento or '' }}</td><td>{{ c.cidade or '' }}</td><td>{{ c.fichas|length }}</td></tr>
+  {% else %}
+    <tr><td colspan="4">Nenhum cliente.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

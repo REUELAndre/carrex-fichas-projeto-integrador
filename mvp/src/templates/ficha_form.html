@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Nova ficha</h1>
+{% if not clientes %}<p class="aviso">Cadastre um cliente antes de emitir a ficha.</p>{% endif %}
+<form method="post" class="cartao">
+  {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+  <label>Tipo
+    <select name="tipo"><option value="COLETA">Coleta</option><option value="ENTREGA">Entrega</option></select>
+  </label>
+  <label>Direção
+    <select name="direcao"><option value="GYN_BSB">Goiânia → Brasília</option><option value="BSB_GYN">Brasília → Goiânia</option></select>
+  </label>
+  <label>Cliente
+    <select name="cliente_id">{% for c in clientes %}<option value="{{ c.id }}">{{ c.nome }}</option>{% endfor %}</select>
+  </label>
+  <label>Destinatário <input name="destinatario" required></label>
+  <label>Cidade <input name="cidade"></label>
+  <label>Valor do frete (R$) <input name="valor_frete" type="number" step="0.01" min="0.01" required></label>
+  <button type="submit">Emitir ficha</button>
+</form>
+{% endblock %}
