@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    container_name: carrex-fichas
+    ports:
+      - "5000:5000"
+    env_file: .env
+    volumes:
+      - dados:/app/dados   # o SQLite sobrevive a "docker compose down/up"
+    restart: unless-stopped
+
+volumes:
+  dados:

@@ -32,6 +32,8 @@ def create_app(config=None):
 
     registrar_hooks(app)
     registrar_rotas(app)
+    from api import api
+    app.register_blueprint(api)
     return app
 
 
@@ -169,6 +171,11 @@ def registrar_rotas(app):
     def logout():
         session.clear()
         return redirect(url_for("login"))
+
+    # --------------------------------------------------------- painel (consome /api/v1)
+    @app.get("/painel")
+    def painel():
+        return render_template("painel.html")
 
     # --------------------------------------------------------- fichas
     @app.get("/")

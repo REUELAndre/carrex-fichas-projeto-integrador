@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Painel · Carrex Fichas{% endblock %}
+{% block conteudo %}
+<h1>Painel</h1>
+<p class="nota">Esta tela não lê o banco: ela consome <code>/api/v1/resumo</code> e <code>/api/v1/fichas</code> via <code>fetch</code> (hipótese H4).</p>
+<div class="cards" id="cards"><div class="card">Carregando…</div></div>
+<h2>Fichas em andamento</h2>
+<div class="tabela-rolavel">
+<table>
+  <thead><tr><th>Nº</th><th>Tipo</th><th>Destinatário</th><th>Rota</th><th>Estado</th><th>Ação rápida</th></tr></thead>
+  <tbody id="andamento"><tr><td colspan="6">Carregando…</td></tr></tbody>
+</table>
+</div>
+<p id="mensagem" class="aviso" hidden></p>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='painel.js') }}"></script>{% endblock %}

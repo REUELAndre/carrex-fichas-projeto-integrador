@@ -13,6 +13,7 @@
     {% if usuario %}
     <nav>
       <a href="{{ url_for('listar') }}">Fichas</a>
+      <a href="{{ url_for('painel') }}">Painel</a>
       {% if usuario.perfil == 'admin' %}
         <a href="{{ url_for('nova') }}">Nova ficha</a>
         <a href="{{ url_for('clientes') }}">Clientes</a>

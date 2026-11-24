@@ -2,6 +2,8 @@
 
 Cliente 1—N Ficha · Rota 1—N Ficha · Usuario 1—N Rota (motorista/ajudante) · Ficha 1—N HistoricoStatus
 """
+from datetime import datetime
+
 from flask_sqlalchemy import SQLAlchemy
 
 db = SQLAlchemy()
@@ -51,7 +53,7 @@ class Ficha(db.Model):
     cidade = db.Column(db.String(80))
     valor_frete = db.Column(db.Float, nullable=False)
     frete_pago = db.Column(db.Boolean, nullable=False, default=False)
-    criado_em = db.Column(db.DateTime, server_default=db.func.now())
+    criado_em = db.Column(db.DateTime, default=datetime.now)
     finalizado_em = db.Column(db.DateTime)
     cliente_id = db.Column(db.Integer, db.ForeignKey("cliente.id"), nullable=False)
     rota_id = db.Column(db.Integer, db.ForeignKey("rota.id"))
@@ -67,4 +69,4 @@ class HistoricoStatus(db.Model):
     para = db.Column(db.String(20), nullable=False)
     usuario_id = db.Column(db.Integer, db.ForeignKey("usuario.id"), nullable=False)
     usuario = db.relationship("Usuario")
-    em = db.Column(db.DateTime, server_default=db.func.now())
+    em = db.Column(db.DateTime, default=datetime.now)  # hora local do servidor
