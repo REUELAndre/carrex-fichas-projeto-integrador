@@ -1,6 +1,6 @@
 # Aula 5 · Unidades 4 e 5 — Arquitetura de Aplicações e Full Stack com Persistência
 
-**Modelo do professor:** OS_OFB_CEUB_FS (Flask, SQLAlchemy, SQLite, REST, Git), em `referencia_professor/`.
+**Modelo do professor:** OS_OFB_CEUB_FS (Flask, SQLAlchemy, SQLite, REST, Git), pacote `OS_OFB_CEUB_FS_i.zip` distribuído pelo professor (não incluído aqui).
 **Aplicação ao projeto:** o Carrex Fichas segue a mesma arquitetura em camadas e entrega o CRUD completo com regra de negócio.
 
 Leituras: MARTIN (2009), *Código Limpo*; MARTIN (2019), *Arquitetura Limpa*; FERREIRA (2021), *API e web services*; PRIMO et al. (2022); SOMMERVILLE (2018), 6.3.1.
@@ -10,8 +10,8 @@ Leituras: MARTIN (2009), *Código Limpo*; MARTIN (2019), *Arquitetura Limpa*; FE
 | Item | Resultado | Evidência |
 |---|---|---|
 | Testes do OS_OFB | **11 passed** | `evidencias/os_ofb_pytest.txt` |
-| Estrutura estudada | `servicos.py` (regra pura) · `models.py` (persistência) · `app.py` (rotas que só orquestram) | `referencia_professor/OS_OFB_CEUB_FS_i/` |
-| Decisão registrada | ADR-001: regra fora da rota | `referencia_professor/.../docs/adr/` |
+| Estrutura estudada | `servicos.py` (regra pura) · `models.py` (persistência) · `app.py` (rotas que só orquestram) | pacote `OS_OFB_CEUB_FS_i.zip` |
+| Decisão registrada | ADR-001: regra fora da rota | `docs/adr/` do pacote OS_OFB |
 
 ## 2. Unidade 4 — Arquitetura aplicada ao Carrex
 

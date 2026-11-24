@@ -2,7 +2,7 @@
 
 A atividade foi feita em duas partes.
 
-1. **Laboratório do professor** (pacote `Projeto_Conecta_Bairro_Laboratorio_Seguranca_CEUB_v4.zip`, em `lab_professor/`). Ele foi executado de ponta a ponta, com as 7 etapas: preparar, validar, executar, explorar, corrigir, testar e produção.
+1. **Laboratório do professor** (pacote `Projeto_Conecta_Bairro_Laboratorio_Seguranca_CEUB_v4.zip`, distribuído pelo professor e não incluído aqui). Ele foi executado de ponta a ponta, com as 7 etapas: preparar, validar, executar, explorar, corrigir, testar e produção.
 2. **O mesmo método aplicado ao Carrex Fichas:** ameaça → impacto → controle → prova. Cada linha da matriz aponta para uma evidência.
 
 Referências: OWASP Top 10 (2021); Aula 4 — *Segurança em Aplicações Web*, CEUB.

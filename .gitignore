@@ -6,3 +6,4 @@ ciclo1/.venv/
 __pycache__/
 .pytest_cache/
 *.db
+ciclo1/**/.venv/
