@@ -53,6 +53,7 @@ if not exist "instance\carrex.db" (
 echo.
 echo  ==================================================================
 echo   Sistema no ar:  http://127.0.0.1:5000
+echo   PROFESSOR:      professor@carrex.local   senha: ProfCeub2026
 echo   Administrador:  admin@carrex.local   senha: %CARREX_ADMIN_SENHA%
 echo   Motorista:      joao@carrex.local    senha: Demo2026Carrex
 echo   Cliente:        contato@alfa.local   senha: Demo2026Carrex

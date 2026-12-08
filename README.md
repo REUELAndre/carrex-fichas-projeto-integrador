@@ -24,11 +24,12 @@ O script cria o ambiente virtual, instala as dependências, roda os **90 testes*
 
 | Entrar como | E-mail | Senha |
 |---|---|---|
-| Administrador | `admin@carrex.local` | `Professor2026` |
+| **Professor** (perfil administrador) | **`professor@carrex.local`** | **`ProfCeub2026`** |
+| Administrador do sistema | `admin@carrex.local` | `Professor2026` |
 | Motorista | `joao@carrex.local` | `Demo2026Carrex` |
 | Cliente | `contato@alfa.local` | `Demo2026Carrex` |
 
-`Professor2026` é só a senha de demonstração definida pelo `executar.bat`. O código não tem senha fixa (Book, Ficha 17, OWASP A07). Para recomeçar do zero, apague `mvp\src\instance\carrex.db`.
+Essas senhas existem só nos dados de demonstração (`seed_demo.py` e `executar.bat`). O código não tem senha fixa (Book, Ficha 17, OWASP A07). Para recomeçar do zero, apague `mvp\src\instance\carrex.db`.
 
 ## Dados fictícios
 

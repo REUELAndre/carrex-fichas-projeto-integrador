@@ -20,6 +20,7 @@ cd src
 
 echo
 echo "Sistema no ar: http://127.0.0.1:5000"
+echo "PROFESSOR:     professor@carrex.local / ProfCeub2026"
 echo "Administrador: admin@carrex.local / $CARREX_ADMIN_SENHA"
 echo "Motorista:     joao@carrex.local / Demo2026Carrex"
 echo "Cliente:       contato@alfa.local / Demo2026Carrex"

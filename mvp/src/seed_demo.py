@@ -12,6 +12,9 @@ from app import create_app
 from models import Cliente, Ficha, HistoricoStatus, Rota, Usuario, db
 
 SENHA = os.environ.get("CARREX_DEMO_SENHA", "Demo2026Carrex")
+# Conta de acesso do professor (perfil admin), criada só nos dados de demonstração.
+PROFESSOR_EMAIL = "professor@carrex.local"
+PROFESSOR_SENHA = os.environ.get("CARREX_PROFESSOR_SENHA", "ProfCeub2026")
 
 
 def semear():
@@ -29,7 +32,9 @@ def semear():
         pedro = Usuario(nome="Pedro Motorista", email="pedro@carrex.local", senha_hash=h, perfil="motorista")
         ana = Usuario(nome="Ana Ajudante", email="ana@carrex.local", senha_hash=h, perfil="ajudante")
         cli = Usuario(nome="Contato Alfa", email="contato@alfa.local", senha_hash=h, perfil="cliente", cliente_id=alfa.id)
-        db.session.add_all([joao, pedro, ana, cli]); db.session.flush()
+        prof = Usuario(nome="Professor (avaliação)", email=PROFESSOR_EMAIL,
+                       senha_hash=seguranca.make_hash(PROFESSOR_SENHA), perfil="admin")
+        db.session.add_all([joao, pedro, ana, cli, prof]); db.session.flush()
         manha = Rota(data=date.today(), descricao="GYN → BSB manhã", motorista_id=joao.id, ajudante_id=ana.id)
         tarde = Rota(data=date.today(), descricao="BSB → GYN tarde", motorista_id=pedro.id)
         db.session.add_all([manha, tarde]); db.session.flush()
@@ -54,7 +59,8 @@ def semear():
                 quem = pedro if rota is tarde else joao
                 db.session.add(HistoricoStatus(ficha_id=f.id, de="EM_ROTA", para=status, usuario_id=quem.id))
         db.session.commit()
-        print(f"Demo criada. Usuários (senha {SENHA}): joao@ / pedro@ / ana@carrex.local, contato@alfa.local")
+        print(f"Demo criada. Professor: {PROFESSOR_EMAIL} / {PROFESSOR_SENHA}")
+        print(f"Demais usuários (senha {SENHA}): joao@ / pedro@ / ana@carrex.local, contato@alfa.local")
 
 
 if __name__ == "__main__":
