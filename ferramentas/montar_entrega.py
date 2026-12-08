@@ -24,7 +24,7 @@ ROTEIRO = CURSO / "Roteiro_Apresentacao"
 CICLO1 = CURSO / "Atividades_Agosto_Setembro"
 TEXTOS = RAIZ / "ferramentas" / "entrega"
 ZIP_NOME = "Entrega_Reuel_56405607_Desenvolvimento_de_Sistemas.zip"
-FINAL = "04_Atividade_Final_Novembro_Dezembro_Carrex"
+FINAL = "04_Atividade_Final_Carrex"
 
 MESES = {
     "01_Agosto": ("01_Agosto_2026_Atividades.pdf",
@@ -80,7 +80,7 @@ def main():
         # atividade final: projeto (clone limpo, com histórico) + PDF + roteiro
         final = base / FINAL
         final.mkdir()
-        shutil.copy2(PDFS / f"{FINAL}.pdf", final / f"{FINAL}.pdf")
+        shutil.copy2(PDFS / "04_Atividade_Final_Novembro_Dezembro_Carrex.pdf", final / "Atividade_Final_Novembro_Dezembro_Carrex.pdf")
         for arq in ("Roteiro_Apresentacao_Demo_Day.pdf", "Roteiro_Apresentacao_Demo_Day.md"):
             shutil.copy2(ROTEIRO / arq, final / arq)
         proj = final / "Projeto_Carrex_Fichas"

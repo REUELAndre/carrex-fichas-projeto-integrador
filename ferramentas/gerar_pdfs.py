@@ -276,7 +276,7 @@ def montar(mes):
             ("Fichas", "15 a 20 (as Fichas 1 a 14 estão nos PDFs de setembro e outubro)"),
             ("Entregas", "EP2 (10/11) · EP3 (24/11) · EP4 + release (08/12) · Demo Day (15/12)"),
             ("Versões", "inc1 (13 testes) · inc2 (56) · v1.0 (69) · v1.1 CRUD (90) · v1.2 entrega final (90)"),
-            ("Pasta no zip", "04_Atividade_Final_Novembro_Dezembro_Carrex/")])
+            ("Pasta no zip", "04_Atividade_Final_Carrex/")])
         md = "\n\n".join([
             cronograma([
                 ("03/11", "13", "Arquitetura em camadas, ADR e repositório do incremento", "Ficha 15"),

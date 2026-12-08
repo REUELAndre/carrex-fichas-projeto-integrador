@@ -35,7 +35,7 @@ Passo 1 — Instalar o Python (pule se já tiver)
 
 Passo 2 — Pegar o projeto (escolha um dos dois)
   a) Pelo zip: descompacte o arquivo e abra a pasta
-     04_Atividade_Final_Novembro_Dezembro_Carrex\Projeto_Carrex_Fichas
+     04_Atividade_Final_Carrex\Projeto_Carrex_Fichas
   b) Pelo GitHub: no PowerShell, rode
      git clone {{GITHUB_URL}}
      e depois abra a pasta carrex-fichas-projeto-integrador.
@@ -47,7 +47,7 @@ Passo 3 — Executar
 
 Passo 4 — Aguardar (cerca de 1 minuto na primeira vez)
   A janela mostra quatro etapas:
-    [1/4] cria o ambiente virtual Python (.venv);
+    [1/4] cria o ambiente virtual Python (numa pasta curta do Windows, %LOCALAPPDATA%\CarrexFichas, para evitar o limite de tamanho de caminho);
     [2/4] instala Flask, Flask-SQLAlchemy e pytest;
     [3/4] roda os 90 testes automatizados (deve aparecer "90 passed");
     [4/4] cria os dados de demonstração fictícios.
@@ -61,7 +61,8 @@ Passo 6 — Encerrar
   Feche a janela preta ou pressione Ctrl+C nela. Para usar de novo, basta repetir o Passo 3 (da segunda vez é mais rápido).
   Os dados ficam salvos. Para recomeçar do zero, apague o arquivo mvp\src\instance\carrex.db.
 
-Execução manual (sem o executar.bat), no PowerShell, dentro da pasta do projeto:
+Execução manual (sem o executar.bat), no PowerShell, dentro da pasta do projeto.
+  Dica: descompacte o zip numa pasta de caminho curto, como C:\Carrex, porque o Windows limita caminhos a 260 caracteres.
   cd mvp
   python -m venv .venv
   .\.venv\Scripts\Activate.ps1
@@ -144,7 +145,7 @@ Onde está cada coisa:
     - Ficha 19: guia de reprodução.
     - Ficha 20: retrospectiva e pitch.
   - Projeto_Carrex_Fichas\evidencias\: saídas dos testes de cada versão e prints das telas.
-  - 04_Atividade_Final_Novembro_Dezembro_Carrex.pdf: todo o conteúdo de novembro e dezembro num só documento.
+  - Atividade_Final_Novembro_Dezembro_Carrex.pdf: todo o conteúdo de novembro e dezembro num só documento.
   - Roteiro_Apresentacao_Demo_Day.pdf: roteiro da apresentação de 15/12.
 
 Observação: a Ficha 18 traz o roteiro e o instrumento de validação com o usuário. Os resultados das sessões com o administrativo e os motoristas serão registrados quando as sessões forem feitas.

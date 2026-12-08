@@ -25,18 +25,24 @@ if errorlevel 1 (
   exit /b 1
 )
 
-if not exist ".venv\Scripts\python.exe" (
-  echo [1/4] Criando o ambiente virtual .venv ...
-  python -m venv .venv || goto erro
+rem O ambiente virtual fica num caminho curto e fixo, fora da pasta do projeto.
+rem Motivo: o Windows limita caminhos a 260 caracteres; se o zip for extraido em
+rem pastas de nome longo, as bibliotecas dentro de um .venv local passam do limite.
+set "VENV=%LOCALAPPDATA%\CarrexFichas\venv"
+set "PY=%VENV%\Scripts\python.exe"
+
+if not exist "%PY%" (
+  echo [1/4] Criando o ambiente virtual em %VENV% ...
+  python -m venv "%VENV%" || goto erro
 ) else (
-  echo [1/4] Ambiente virtual ja existe.
+  echo [1/4] Ambiente virtual ja existe em %VENV%.
 )
 
 echo [2/4] Instalando dependencias ...
-".venv\Scripts\python.exe" -m pip install -q --disable-pip-version-check -r requirements.txt || goto erro
+"%PY%" -m pip install -q --disable-pip-version-check -r requirements.txt || goto erro
 
 echo [3/4] Rodando os testes automatizados ...
-".venv\Scripts\python.exe" -m pytest -q -p no:cacheprovider
+"%PY%" -m pytest -q -p no:cacheprovider
 if errorlevel 1 echo  ATENCAO: algum teste falhou. O sistema vai abrir mesmo assim.
 
 rem Senha SOMENTE de demonstracao. O codigo nao tem senha fixa (ver Book, Ficha 17 - OWASP A07).
@@ -45,7 +51,7 @@ if not defined CARREX_ADMIN_SENHA set "CARREX_ADMIN_SENHA=Professor2026"
 cd src
 if not exist "instance\carrex.db" (
   echo [4/4] Criando dados de demonstracao ficticios ...
-  "..\.venv\Scripts\python.exe" seed_demo.py || goto erro
+  "%PY%" seed_demo.py || goto erro
 ) else (
   echo [4/4] Banco de demonstracao ja existe ^(apague mvp\src\instance\carrex.db para recomecar^).
 )
@@ -61,7 +67,7 @@ echo   Para encerrar:  feche esta janela ou pressione Ctrl+C
 echo  ==================================================================
 echo.
 start "" cmd /c "timeout /t 3 >nul & start http://127.0.0.1:5000"
-"..\.venv\Scripts\python.exe" app.py
+"%PY%" app.py
 goto :eof
 
 :erro

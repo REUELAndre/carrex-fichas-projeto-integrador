@@ -16,7 +16,7 @@
 ## Como executar a atividade final (passo a passo)
 
 1. Ter o **Python 3.10 ou mais novo** instalado (https://www.python.org/downloads/, marcando *Add python.exe to PATH*).
-2. Abrir a pasta `04_Atividade_Final_Novembro_Dezembro_Carrex\Projeto_Carrex_Fichas`.
+2. Abrir a pasta `04_Atividade_Final_Carrex\Projeto_Carrex_Fichas`.
 3. **Windows:** dar dois cliques em **`executar.bat`**. **Linux/macOS:** rodar `bash executar.sh`.
 4. Aguardar cerca de 1 minuto. O script instala tudo, roda os **90 testes** e cria dados **fictícios** de demonstração.
 5. O navegador abre em **http://127.0.0.1:5000**. Entrar com o login acima.
@@ -31,7 +31,7 @@ O passo a passo completo, com a execução manual, um roteiro de conferência e 
 | `01_Agosto/` | PDF do mês + Aulas 1 a 4: página inicial (U1), protocolos e AV1 (U2), front-end em 8 sprints (U3), laboratório de segurança e matriz (U6) |
 | `02_Setembro/` | PDF do mês + Aulas 5 e 6: full stack com CRUD (U4/U5), revisão conclusiva; Fichas 1 a 10 do Caderno de Dinâmicas |
 | `03_Outubro/` | PDF do mês: Fichas 11 a 14 (hipóteses, incrementos e DoD, histórias, modelo e máquina de estados) |
-| **`04_Atividade_Final_Novembro_Dezembro_Carrex/`** | **Atividade final:** `Projeto_Carrex_Fichas/` (o projeto, igual ao GitHub), o PDF da atividade final (Fichas 15 a 20, incrementos, testes, segurança, release) e o roteiro do Demo Day |
+| **`04_Atividade_Final_Carrex/`** | **Atividade final:** `Projeto_Carrex_Fichas/` (o projeto, igual ao GitHub), o PDF da atividade final (Fichas 15 a 20, incrementos, testes, segurança, release) e o roteiro do Demo Day |
 | `COMENTARIO_PARA_A_ATIVIDADE.txt` | Explicação de cada atividade, de como funciona e de como executar |
 
 ## Observações
