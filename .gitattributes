@@ -1,0 +1,6 @@
+# Scripts precisam da quebra de linha certa em cada sistema
+*.sh  text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.pdf binary
+*.jpg binary

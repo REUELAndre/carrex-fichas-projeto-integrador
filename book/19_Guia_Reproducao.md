@@ -2,6 +2,11 @@
 
 Referência: SOMMERVILLE (2018), 7.3.2 (gerenciamento de configuração). Testado no Windows 11 com PowerShell e Python 3.12.
 
+## Caminho rápido — um clique
+
+Windows: dois cliques em `executar.bat` (na raiz do projeto). Linux/macOS: `bash executar.sh`.
+O script faz os passos do Caminho A sozinho: cria o venv, instala, roda os testes, cria os dados de demonstração e abre `http://127.0.0.1:5000` (admin `admin@carrex.local` / `Professor2026`).
+
 ## Caminho A — Python + venv (recomendado para a aula)
 
 | Nº | Etapa | Comando PowerShell | Resultado esperado |

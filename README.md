@@ -9,6 +9,31 @@ O Carrex Fichas acompanha cada ficha de coleta ou entrega de uma transportadora 
 
 É um projeto próprio (caminho B). Ele adapta o domínio do sistema Carrex, que está em uso real, para a stack e a estrutura do modelo OS_OFB_CEUB_FS.
 
+**Autor:** Reuel Andre Amarro Santos · RA 56405607 · trabalho individual
+
+## ▶ Como executar (professor)
+
+Pré-requisito: **Python 3.10 ou mais novo** ([python.org/downloads](https://www.python.org/downloads/), marcando *Add python.exe to PATH*). Não precisa de banco de dados, Docker nem internet depois de instalar as dependências.
+
+| Sistema | O que fazer |
+|---|---|
+| **Windows** | Dar dois cliques em **`executar.bat`** |
+| **Linux / macOS** | `bash executar.sh` |
+
+O script cria o ambiente virtual, instala as dependências, roda os **90 testes**, carrega dados de demonstração e abre **http://127.0.0.1:5000** no navegador.
+
+| Entrar como | E-mail | Senha |
+|---|---|---|
+| Administrador | `admin@carrex.local` | `Professor2026` |
+| Motorista | `joao@carrex.local` | `Demo2026Carrex` |
+| Cliente | `contato@alfa.local` | `Demo2026Carrex` |
+
+`Professor2026` é só a senha de demonstração definida pelo `executar.bat`. O código não tem senha fixa (Book, Ficha 17, OWASP A07). Para recomeçar do zero, apague `mvp\src\instance\carrex.db`.
+
+## Dados fictícios
+
+Esta é uma **cópia adaptada** para fins acadêmicos. Nenhum dado real da transportadora foi copiado. Os colaboradores (João, Pedro, Ana), os clientes (Comercial Alfa, Distribuidora Beta), os CNPJs, os e-mails `@carrex.local` e os valores de frete são **inventados** e são criados pelo `mvp/src/seed_demo.py`. O sistema original da empresa não faz parte deste repositório e não foi alterado.
+
 | | |
 |---|---|
 | **Book (Fichas 1–20)** | [`book/00_INDICE.md`](book/00_INDICE.md) |
