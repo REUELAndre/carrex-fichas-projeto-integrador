@@ -78,7 +78,7 @@ Leitura: SOMMERVILLE (2018), 6.3.1, *arquitetura em camadas*, p. 156; MARTIN (20
 
 ## Ficha 9 · Laboratório — repositório
 
-Repositório Git criado em `Projeto_Integrador_Carrex/` com um commit por incremento e tags `inc1`, `inc2` e `v1.0` (ver `git log --oneline --decorate`). **Publicação no GitHub: a fazer pelo autor.**
+Repositório Git criado em `Projeto_Integrador_Carrex/` com um commit por incremento e tags `inc1`, `inc2` e `v1.0` (ver `git log --oneline --decorate`). Publicado em https://github.com/REUELAndre/carrex-fichas-projeto-integrador.
 
 ## Ficha 10 · Checklist de entrega do Ciclo 1
 

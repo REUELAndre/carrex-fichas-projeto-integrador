@@ -3,7 +3,7 @@
 **Disciplina:** Desenvolvimento de Sistemas · Engenharia de Computação · CEUB · 2026/2 · Prof. Uender Amaral
 **Caminho escolhido:** B — Projeto próprio (problema real, usuário identificável), com o OS_OFB_CEUB_FS como referência de profundidade
 **Formato:** trabalho individual · **Autor:** Reuel Andre Amarro Santos · matrícula 56405607
-**Repositório:** `Projeto_Integrador_Carrex/` · tags `inc1`, `inc2`, `v1.0`, `v1.1`
+**Repositório:** https://github.com/REUELAndre/carrex-fichas-projeto-integrador · tags `inc1`, `inc2`, `v1.0`, `v1.1`
 **Stack:** Python 3.12 · Flask 3 · Flask-SQLAlchemy · SQLite · pytest · Docker Compose (a mesma do OS_OFB)
 
 > Princípio do Ciclo 2: *quem lê o caderno, constrói o MVP.* Este Book, junto com o
@@ -37,10 +37,9 @@
 | 6 | Reprodutibilidade (4) | Ficha 19 + README |
 | 7 | Fluxo ponta a ponta (6) | Telas + `/api/v1` + SQLite persistente ([prints](../evidencias/prints/)) |
 | 8 | Testes e segurança (4) | `python -m pytest -q` → **90 passed** + [Ficha 17 §OWASP](17_Testes.md) |
-| 9 | Versionamento e release (2) | `git log`, tags `inc1`/`inc2`/`v1.0`/`v1.1`, [CHANGELOG](../CHANGELOG.md) |
+| 9 | Versionamento e release (2) | https://github.com/REUELAndre/carrex-fichas-projeto-integrador · `git log`, tags `inc1`/`inc2`/`v1.0`/`v1.1`, [CHANGELOG](../CHANGELOG.md) |
 | 10 | Demonstração e defesa (4) | Ficha 20 + [roteiro de apresentação](../../Roteiro_Apresentacao/) |
 
 ## Itens que dependem do autor (não inventados)
 
 - Ficha 18: as sessões de validação com motoristas e administrativo precisam ser feitas de verdade.
-- Publicar o repositório no GitHub (`git remote add origin …` e `git push --tags`).

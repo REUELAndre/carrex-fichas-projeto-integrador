@@ -10,6 +10,7 @@ O Carrex Fichas acompanha cada ficha de coleta ou entrega de uma transportadora 
 É um projeto próprio (caminho B). Ele adapta o domínio do sistema Carrex, que está em uso real, para a stack e a estrutura do modelo OS_OFB_CEUB_FS.
 
 **Autor:** Reuel Andre Amarro Santos · RA 56405607 · trabalho individual
+**Repositório:** https://github.com/REUELAndre/carrex-fichas-projeto-integrador
 
 ## ▶ Como executar (professor)
 
