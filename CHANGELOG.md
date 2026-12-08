@@ -4,7 +4,7 @@
 
 ### Novo
 - Editar e excluir ficha, na tela e na API (`POST /api/v1/fichas` → 201 + `Location`; `DELETE` → 204). Regra: só o admin, e só ficha PENDENTE. Ficha que já saiu → 409, deve ser cancelada.
-- Pasta `ciclo1/` com as atividades de agosto e setembro (Unidades 1 a 6) aplicadas ao Carrex.
+- As atividades de agosto e setembro (Unidades 1 a 6) foram feitas à parte e são entregues no zip, fora deste repositório.
 
 ### Testes
 - 90 no total, 21 novos em `test_crud.py`.

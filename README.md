@@ -82,8 +82,7 @@ mvp/src/static/       CSS e painel.js
 mvp/tests/            pytest: servicos, fluxo, seguranca, api, crud
 book/                 Fichas 1–20 e ADRs
 evidencias/           saídas do pytest e prints
-ciclo1/               atividades de agosto e setembro (Unidades 1 a 6), adaptadas ao Carrex
-ferramentas/          gerador dos PDFs mensais a partir do Book
+ferramentas/          geração dos PDFs e do zip de entrega (não é preciso para executar o sistema)
 ```
 
 ## API v1

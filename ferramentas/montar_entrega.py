@@ -1,9 +1,9 @@
-"""Monta o .zip de entrega: atividades separadas por mês + projeto completo + LEIA-ME + comentário.
+"""Monta o .zip de entrega: agosto, setembro, outubro e a atividade final (novembro + dezembro = cópia Carrex).
 
 Uso (na pasta Projeto_Integrador_Carrex, com o venv do mvp):
     python ferramentas/montar_entrega.py --github https://github.com/USUARIO/REPOSITORIO
 
-Pré-requisito: os PDFs mensais já gerados (python ferramentas/gerar_pdfs.py).
+Pré-requisito: os PDFs já gerados (python ferramentas/gerar_pdfs.py).
 Saída: ../Entrega_Reuel_56405607_Desenvolvimento_de_Sistemas.zip
 """
 import argparse
@@ -21,16 +21,16 @@ RAIZ = pathlib.Path(__file__).resolve().parents[1]
 CURSO = RAIZ.parent
 PDFS = CURSO / "Atividades_Mensais_PDF"
 ROTEIRO = CURSO / "Roteiro_Apresentacao"
+CICLO1 = CURSO / "Atividades_Agosto_Setembro"
+TEXTOS = RAIZ / "ferramentas" / "entrega"
 ZIP_NOME = "Entrega_Reuel_56405607_Desenvolvimento_de_Sistemas.zip"
-CICLO1 = RAIZ / "ciclo1"
+FINAL = "04_Atividade_Final_Novembro_Dezembro_Carrex"
 
 MESES = {
     "01_Agosto": ("01_Agosto_2026_Atividades.pdf",
                   ["aula01_u1_pagina_inicial", "aula02_u2_protocolos", "aula03_u3_frontend", "aula04_u6_seguranca"]),
     "02_Setembro": ("02_Setembro_2026_Atividades.pdf", ["aula05_u4u5_fullstack", "aula06_revisao_conclusiva"]),
     "03_Outubro": ("03_Outubro_2026_Atividades.pdf", []),
-    "04_Novembro": ("04_Novembro_2026_Atividades.pdf", []),
-    "05_Dezembro": ("05_Dezembro_2026_Atividades.pdf", []),
 }
 IGNORAR = shutil.ignore_patterns(".venv", "__pycache__", ".pytest_cache", "*.db", "*.pyc", "instance")
 
@@ -63,23 +63,27 @@ def main():
         base = pathlib.Path(tmp) / "entrega"
         base.mkdir()
         # LEIA-ME e comentário
-        leia = preencher((RAIZ / "entrega" / "LEIA-ME.md").read_text(encoding="utf-8"), args.github)
+        leia = preencher((TEXTOS / "LEIA-ME.md").read_text(encoding="utf-8"), args.github)
         (base / "00_LEIA-ME.md").write_text(leia, encoding="utf-8")
         md_para_pdf(leia, base / "00_LEIA-ME.pdf", nav, "LEIA-ME")
-        coment = preencher((RAIZ / "entrega" / "COMENTARIO_PARA_A_ATIVIDADE.md").read_text(encoding="utf-8"), args.github)
+        coment = preencher((TEXTOS / "COMENTARIO_PARA_A_ATIVIDADE.md").read_text(encoding="utf-8"), args.github)
         (base / "COMENTARIO_PARA_A_ATIVIDADE.txt").write_text(coment, encoding="utf-8")
-        # meses
+        # agosto, setembro, outubro
         for pasta, (pdf, aulas) in MESES.items():
             d = base / pasta
             d.mkdir()
             shutil.copy2(PDFS / pdf, d / pdf)
             for aula in aulas:
                 shutil.copytree(CICLO1 / aula, d / aula, ignore=IGNORAR)
-        shutil.copy2(RAIZ / "book" / "01_Ciclo1_Fichas_01_a_10.md", base / "02_Setembro" / "Fichas_01_a_10_Caderno_de_Dinamicas.md")
+        shutil.copy2(RAIZ / "book" / "01_Ciclo1_Fichas_01_a_10.md",
+                     base / "02_Setembro" / "Fichas_01_a_10_Caderno_de_Dinamicas.md")
+        # atividade final: projeto (clone limpo, com histórico) + PDF + roteiro
+        final = base / FINAL
+        final.mkdir()
+        shutil.copy2(PDFS / f"{FINAL}.pdf", final / f"{FINAL}.pdf")
         for arq in ("Roteiro_Apresentacao_Demo_Day.pdf", "Roteiro_Apresentacao_Demo_Day.md"):
-            shutil.copy2(ROTEIRO / arq, base / "05_Dezembro" / arq)
-        # projeto completo: clone limpo do repositório (só arquivos versionados + histórico)
-        proj = base / "06_Projeto_Carrex_Fichas"
+            shutil.copy2(ROTEIRO / arq, final / arq)
+        proj = final / "Projeto_Carrex_Fichas"
         subprocess.run(["git", "clone", "-q", str(RAIZ), str(proj)], check=True)
         subprocess.run(["git", "-C", str(proj), "remote", "remove", "origin"], check=True)
         if args.github.startswith("http"):

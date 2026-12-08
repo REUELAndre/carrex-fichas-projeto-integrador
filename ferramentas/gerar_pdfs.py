@@ -93,23 +93,29 @@ def md_html(texto):
 
 
 def imagem(nome, legenda):
-    caminho = (EVID / "prints" / nome) if "/" not in nome else (RAIZ / nome)
+    if nome.startswith("ciclo1/"):
+        caminho = RAIZ.parent / "Atividades_Agosto_Setembro" / nome[len("ciclo1/"):]
+    else:
+        caminho = (EVID / "prints" / nome) if "/" not in nome else (RAIZ / nome)
     dados = base64.b64encode(caminho.read_bytes()).decode()
     return (f'<div class="print"><img src="data:image/jpeg;base64,{dados}">'
             f"<p>{legenda}</p></div>")
 
 
+CICLO1 = RAIZ.parent / "Atividades_Agosto_Setembro"  # atividades de agosto e setembro (fora do repositório)
+
+
 def ler_ciclo1(caminho):
-    """Lê um registro da pasta ciclo1/ (atividades de agosto e setembro)."""
-    return (RAIZ / "ciclo1" / caminho).read_text(encoding="utf-8")
+    """Lê um registro das atividades de agosto e setembro."""
+    return (CICLO1 / caminho).read_text(encoding="utf-8")
 
 
 def bloco_arquivo(caminho, linguagem="", ultimas=None):
-    """Mostra o conteúdo de um arquivo de código/evidência do ciclo1 dentro do PDF."""
-    linhas = (RAIZ / "ciclo1" / caminho).read_text(encoding="utf-8", errors="replace").splitlines()
+    """Mostra o conteúdo de um arquivo de código/evidência de agosto e setembro dentro do PDF."""
+    linhas = (CICLO1 / caminho).read_text(encoding="utf-8", errors="replace").splitlines()
     if ultimas:
         linhas = linhas[-ultimas:]
-    return f"**`ciclo1/{caminho}`**\n\n```{linguagem}\n" + "\n".join(linhas) + "\n```"
+    return f"**`{caminho}`**\n\n```{linguagem}\n" + "\n".join(linhas) + "\n```"
 
 
 def saida_pytest(arquivo, ultimas=None):
@@ -148,7 +154,7 @@ def montar(mes):
         c = capa("Agosto/2026", "Ciclo 1 — Construir: web, protocolos, front-end e segurança", "04/08 a 25/08/2026", [
             ("Conteúdo", "Página inicial, laboratórios de protocolos (AV1), 8 sprints de front-end e laboratório de segurança — tudo aplicado ao Carrex"),
             ("Unidades", "U1 · U2 · U3 · U6"),
-            ("Pasta", "Projeto_Integrador_Carrex/ciclo1/aula01 … aula04")])
+            ("Pasta no zip", "01_Agosto/ (aula01 … aula04)")])
         md = "\n\n".join([
             cronograma([
                 ("04/08", "1", "U1 — Introdução ao Dev Web: página de identificação, DevTools, 1º commit", "Seção Aula 1"),
@@ -178,7 +184,7 @@ def montar(mes):
         c = capa("Setembro/2026", "Full stack, revisão do Ciclo 1 e da ideia ao projeto", "01/09 a 29/09/2026", [
             ("Conteúdo", "Arquitetura e full stack (OS_OFB → CRUD do Carrex), revisão conclusiva, Caderno de Dinâmicas (Fichas 1 a 10)"),
             ("Unidades / aulas", "U4 · U5 · Revisão Conclusiva · Aula 7 · Aulas 8–9"),
-            ("Pasta", "ciclo1/aula05, ciclo1/aula06 e book/01_Ciclo1_Fichas_01_a_10.md")])
+            ("Pasta no zip", "02_Setembro/ (aula05, aula06 e Fichas 1 a 10)")])
         md = "\n\n".join([
             cronograma([
                 ("01/09", "5", "U4/U5 — Arquitetura e Full Stack com persistência (OS_OFB)", "Registro U4/U5 + CRUD do Carrex"),
@@ -197,6 +203,7 @@ def montar(mes):
         c = capa("Outubro/2026", "Ciclo 2 — hipóteses, histórias e modelo", "06/10 a 27/10/2026", [
             ("Conteúdo", "Hipóteses, incrementos e DoD, histórias, modelo de dados e máquina de estados"),
             ("Fichas", "11, 12, 13 e 14 (as Fichas 1 a 10 estão no PDF de setembro)"),
+            ("Pasta no zip", "03_Outubro/"),
             ("Entrega do mês", "EP1 — Book v1 (20/10)")])
         md = "\n\n".join([
             cronograma([
@@ -256,12 +263,38 @@ def montar(mes):
                  + imagem("02_lista_fichas_admin.jpg", "Lista de fichas do admin, com estado, rota e frete.")
                  + imagem("01_painel_api_admin.jpg", "Painel: totais e ações rápidas carregados só pela API /api/v1."))
         return c, md, extra
+    if mes == "final":
+        _, md_nov, extra_nov = montar("novembro")
+        _, md_dez, extra_dez = montar("dezembro")
+        # tira o cronograma de cada mês: o da atividade final junta os dois
+        md_nov = md_nov.split("\n\n# ", 1)[1]
+        md_dez = md_dez.split("\n\n# ", 1)[1]
+        c = capa("Atividade Final", "Carrex Fichas — cópia adaptada do sistema Carrex", "novembro e dezembro de 2026", [
+            ("O que é", "O projeto integrador: o sistema Carrex adaptado (Flask + SQLite), com Book, testes, segurança, API e release"),
+            ("Como executar", "Pasta Projeto_Carrex_Fichas → dois cliques em executar.bat · login professor@carrex.local / ProfCeub2026"),
+            ("GitHub", "https://github.com/REUELAndre/carrex-fichas-projeto-integrador"),
+            ("Fichas", "15 a 20 (as Fichas 1 a 14 estão nos PDFs de setembro e outubro)"),
+            ("Entregas", "EP2 (10/11) · EP3 (24/11) · EP4 + release (08/12) · Demo Day (15/12)"),
+            ("Versões", "inc1 (13 testes) · inc2 (56) · v1.0 (69) · v1.1 CRUD (90) · v1.2 entrega final (90)"),
+            ("Pasta no zip", "04_Atividade_Final_Novembro_Dezembro_Carrex/")])
+        md = "\n\n".join([
+            cronograma([
+                ("03/11", "13", "Arquitetura em camadas, ADR e repositório do incremento", "Ficha 15"),
+                ("10/11", "14", "Incremento 1: construir, testar e decidir — **EP2**", "Ficha 16 (Inc. 1), pytest inc1"),
+                ("17/11", "15", "Validação com o usuário: protótipo, teste e aprendizado", "Ficha 18"),
+                ("24/11", "16", "Incremento 2: correção e acesso por papel — **EP3**", "Fichas 16 (Inc. 2) e 17, pytest inc2, prints"),
+                ("01/12", "17", "AV2 — avaliação regimental (alternativa: 08/12)", "—"),
+                ("08/12", "18", "Incremento 3: API, release e teste de reprodutibilidade — **EP4**", "Fichas 16 (Inc. 3) e 19, prints"),
+                ("15/12", "19", "Demo Day: defesa do Book e do MVP", "Ficha 20 e roteiro de apresentação"),
+            ]).replace("# Atividades do mês", "# Atividades de novembro e dezembro (atividade final)"),
+            "# " + md_nov, "# " + md_dez,
+        ])
+        return c, md, extra_nov + extra_dez
     raise ValueError(mes)
 
 
 NOMES = {"agosto": "01_Agosto_2026_Atividades", "setembro": "02_Setembro_2026_Atividades",
-         "outubro": "03_Outubro_2026_Atividades", "novembro": "04_Novembro_2026_Atividades",
-         "dezembro": "05_Dezembro_2026_Atividades"}
+         "outubro": "03_Outubro_2026_Atividades", "final": "04_Atividade_Final_Novembro_Dezembro_Carrex"}
 
 
 def main():
