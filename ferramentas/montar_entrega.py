@@ -54,6 +54,8 @@ def md_para_pdf(md, destino, nav, titulo):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--github", default="(link do repositório no GitHub)")
+    ap.add_argument("--aviso", help="arquivo de texto com um aviso pessoal ao professor, inserido no início do "
+                                    "comentário. Fica fora do repositório (pode conter dado sensível).")
     args = ap.parse_args()
     nav = next((n for n in gerar_pdfs.NAVEGADORES if pathlib.Path(n).exists()), None)
     if not nav:
@@ -67,6 +69,12 @@ def main():
         (base / "00_LEIA-ME.md").write_text(leia, encoding="utf-8")
         md_para_pdf(leia, base / "00_LEIA-ME.pdf", nav, "LEIA-ME")
         coment = preencher((TEXTOS / "COMENTARIO_PARA_A_ATIVIDADE.md").read_text(encoding="utf-8"), args.github)
+        if args.aviso:
+            aviso = pathlib.Path(args.aviso).read_text(encoding="utf-8").strip()
+            marca = "\n\n\n============================================================\n1. ACESSO DO PROFESSOR"
+            if marca not in coment:
+                sys.exit("Não achei onde inserir o aviso no comentário.")
+            coment = coment.replace(marca, "\n\n" + aviso + marca, 1)
         (base / "COMENTARIO_PARA_A_ATIVIDADE.txt").write_text(coment, encoding="utf-8")
         # agosto, setembro, outubro
         for pasta, (pdf, aulas) in MESES.items():
