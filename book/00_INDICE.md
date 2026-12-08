@@ -2,12 +2,12 @@
 
 **Disciplina:** Desenvolvimento de Sistemas · Engenharia de Computação · CEUB · 2026/2 · Prof. Uender Amaral
 **Caminho escolhido:** B — Projeto próprio (problema real, usuário identificável), com o OS_OFB_CEUB_FS como referência de profundidade
-**Equipe (até 3):** _[preencher nomes e matrículas]_
+**Formato:** trabalho individual · **Autor:** _[seu nome completo] · matrícula [preencher]_
 **Repositório:** `Projeto_Integrador_Carrex/` · tags `inc1`, `inc2`, `v1.0`, `v1.1`
 **Stack:** Python 3.12 · Flask 3 · Flask-SQLAlchemy · SQLite · pytest · Docker Compose (a mesma do OS_OFB)
 
 > Princípio do Ciclo 2: *quem lê o caderno, constrói o MVP.* Este Book, junto com o
-> [README](../README.md), deve permitir que outra equipe suba o sistema do zero.
+> [README](../README.md), deve permitir que outra pessoa suba o sistema do zero.
 
 ## Controle das fichas
 
@@ -21,7 +21,7 @@
 | 15 | Arquitetura e ADRs | Camadas + ADR-001…005 | [15_Arquitetura_ADRs.md](15_Arquitetura_ADRs.md) | Sim |
 | 16 | Registro de incremento | Planejado × entregue, go/no-go | [16_Registro_Incrementos.md](16_Registro_Incrementos.md) | Sim |
 | 17 | Plano e evidências de teste | Suíte pytest verde + OWASP antes/depois | [17_Testes.md](17_Testes.md) | Sim |
-| 18 | Relatório de validação com o usuário | Roteiro, achados, decisões | [18_Validacao.md](18_Validacao.md) | Roteiro pronto; **sessões a realizar pela equipe** |
+| 18 | Relatório de validação com o usuário | Roteiro, achados, decisões | [18_Validacao.md](18_Validacao.md) | Roteiro pronto; **sessões a realizar pelo autor** |
 | 19 | Guia de reprodução | Do zero ao MVP | [19_Guia_Reproducao.md](19_Guia_Reproducao.md) | Sim |
 | 20 | Retrospectiva e pitch final | Lições + pitch v3 | [20_Retrospectiva_Pitch.md](20_Retrospectiva_Pitch.md) | Sim (revisar após o Demo Day) |
 
@@ -40,8 +40,8 @@
 | 9 | Versionamento e release (2) | `git log`, tags `inc1`/`inc2`/`v1.0`/`v1.1`, [CHANGELOG](../CHANGELOG.md) |
 | 10 | Demonstração e defesa (4) | Ficha 20 + [roteiro de apresentação](../../Roteiro_Apresentacao/) |
 
-## Itens que dependem da equipe (não inventados)
+## Itens que dependem do autor (não inventados)
 
-- Nomes dos integrantes e divisão de autoria.
+- Nome completo e matrícula do autor (trabalho individual).
 - Ficha 18: as sessões de validação com motoristas e administrativo precisam ser feitas de verdade.
 - Publicar o repositório no GitHub (`git remote add origin …` e `git push --tags`).

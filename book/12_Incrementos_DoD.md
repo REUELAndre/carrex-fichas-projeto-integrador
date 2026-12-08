@@ -12,11 +12,11 @@ Referências: COHN (2011), cap. 13–14; PRESSMAN & MAXIM (2021), cap. 4 (4.4–
 
 `PENDENTE → EM_ROTA → ENTREGUE | COLETADO` · `EM_ROTA → TENTATIVA | PROBLEMA → EM_ROTA | NA_BASE → RETIRADO_NA_BASE` · qualquer estado não final → `CANCELADO` (só admin). Detalhe na Ficha 14.
 
-## Definição de Pronto (DoD) da equipe
+## Definição de Pronto (DoD)
 
 1. Critérios de aceitação da história atendidos e demonstráveis.
 2. Regra de negócio fora da rota (`servicos.py`) e coberta por teste pytest verde.
-3. `python -m pytest -q` verde na máquina de quem fez **e** de outro integrante.
+3. `python -m pytest -q` verde na máquina do autor **e** num clone limpo do repositório (outra pasta ou outro computador).
 4. Dado persiste após reiniciar a aplicação.
 5. Nenhum segredo, senha ou dado real no código (senhas e chaves só por variável de ambiente).
 6. Commit com mensagem legível; README/CHANGELOG atualizados; tag do incremento criada.

@@ -37,7 +37,7 @@ cd ciclo1\aula03_u3_frontend\carrex-vitrine
 | Controle de layout e acessibilidade | total | limitado aos componentes da plataforma |
 | Regras de negócio complexas (máquina de estados da ficha, perfis por rota) | naturais em código e testáveis com pytest | possíveis, mas espalhadas em fórmulas e difíceis de testar |
 | Custo | ferramentas gratuitas | licença por usuário |
-| Hospedagem e dados | onde a equipe quiser (Docker) | dentro do ecossistema Microsoft |
+| Hospedagem e dados | onde o autor quiser (Docker) | dentro do ecossistema Microsoft |
 | Versionamento e revisão (Git, commits por incremento) | sim | limitado |
 
 **Decisão para o Carrex:** usar **código**. O núcleo do sistema é uma máquina de estados com regras por perfil, que precisa de testes automatizados e evidências de segurança, exigidos no Projeto Integrador. O low-code serviria para um protótipo descartável de tela em uma validação rápida com usuário (Ficha 18), não para o produto.

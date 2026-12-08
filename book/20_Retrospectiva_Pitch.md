@@ -38,8 +38,8 @@
 >
 > **Hipótese.** Se o estado de cada ficha estiver num só lugar, o administrativo responde “onde está a ficha X?” em menos de um minuto. E se só o motorista daquela rota puder marcar a entrega, acabam os erros e as fraudes.
 >
-> **O que construímos.** O Carrex Fichas, em Flask, em três incrementos: (1) emitir e listar fichas com persistência; (2) a máquina de estados — ficha entregue não volta, coleta não vira entrega —, o acesso por papel e as correções de segurança; (3) a API `/api/v1` e um painel que só conversa com ela.
+> **O que construí.** O Carrex Fichas, em Flask, em três incrementos: (1) emitir e listar fichas com persistência; (2) a máquina de estados — ficha entregue não volta, coleta não vira entrega —, o acesso por papel e as correções de segurança; (3) a API `/api/v1` e um painel que só conversa com ela.
 >
 > **Evidência.** 90 testes pytest verdes. Dez correções OWASP com antes e depois no próprio histórico do Git, incluindo a senha `1234` do primeiro incremento.
 >
-> **Reprodução.** Com o Book, qualquer colega sobe o sistema com `pip install`, `pytest` e `python app.py`, ou com `docker compose up`.
+> **Reprodução.** Com o Book, qualquer pessoa sobe o sistema com `pip install`, `pytest` e `python app.py`, ou com `docker compose up`.
