@@ -9,5 +9,3 @@
 | Áreas de interesse declaradas | seção “Áreas de interesse” |
 | DevTools | Abrir `index.html` → F12 → **Elementos** (árvore do DOM), **Rede** (o navegador baixa `index.html` e depois `style.css`) e **Modo dispositivo** (a página continua legível em 375 px) |
 | Primeiro commit | Esta pasta faz parte do repositório `Projeto_Integrador_Carrex` (`git log`) |
-
-> Antes de publicar, troque **[Seu nome]** pelo seu nome no `<h1>`.

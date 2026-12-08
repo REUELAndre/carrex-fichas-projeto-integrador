@@ -126,7 +126,7 @@ def capa(ep, titulo, data, conteudo):
 <h1>{ep} — {titulo}</h1>
 <div class="sub">Carrex Fichas · atividades de {data}</div>
 <table>{linhas}
-<tr><th>Autor</th><td>[seu nome completo] · matrícula [preencher] · trabalho individual</td></tr>
+<tr><th>Autor</th><td>Reuel Andre Amarro Santos · matrícula 56405607 · trabalho individual</td></tr>
 <tr><th>Professor</th><td>Uender Amaral</td></tr></table>
 </div>"""
 

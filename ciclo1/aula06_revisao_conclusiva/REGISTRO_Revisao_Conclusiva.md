@@ -4,7 +4,7 @@ Fonte: *Ciclo2_Revisao_Conclusiva_Desenvolvimento_de_Sistemas_CEUB_v6.3*, slide 
 
 | # | Atividade pedida | O que foi feito | Onde está |
 |---|---|---|---|
-| 01 | **Trabalho individual ou em equipe** (até 3 integrantes) | Projeto próprio, o Carrex Fichas, feito **individualmente**. Autor: _[seu nome completo]_ | Book, índice |
+| 01 | **Trabalho individual ou em equipe** (até 3 integrantes) | Projeto próprio, o Carrex Fichas, feito **individualmente**. Autor: Reuel Andre Amarro Santos (matrícula 56405607) | Book, índice |
 | 02 | **Trazer três ideias** — problemas reais com usuário identificável | 1) Carrex Fichas (fichas de coleta e entrega) · 2) Ponto eletrônico · 3) Controle de frota | Book, Ficha 2 |
 | 03 | **Reler as obras** — escolher um dos sete temas e localizar o capítulo | Tema escolhido: **arquitetura em camadas e decisões registradas**. Capítulo: SOMMERVILLE (2018), 6.3.1, p. 156, mais MARTIN (2019). Aplicado no ADR-001. | Book, Fichas 7 e 15 |
 | 04 | **Criar o repositório** — README inicial e primeiro commit publicado | Repositório `Projeto_Integrador_Carrex` com README e histórico de commits. *Publicação no GitHub: a fazer pelo autor.* | `git log` |
