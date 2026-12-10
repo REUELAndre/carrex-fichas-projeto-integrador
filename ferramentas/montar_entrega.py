@@ -46,8 +46,7 @@ def md_para_pdf(md, destino, nav, titulo):
             f"<style>{css}</style></head><body>{corpo}</body></html>")
     tmp = destino.with_suffix(".html")
     tmp.write_text(html, encoding="utf-8")
-    subprocess.run([nav, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={destino}", tmp.as_uri()], check=True, capture_output=True)
+    gerar_pdfs.imprimir_pdf(nav, tmp, destino, espera_ms=3000)  # espera a imagem (atestado) carregar
     tmp.unlink()
 
 
@@ -56,6 +55,8 @@ def main():
     ap.add_argument("--github", default="(link do repositório no GitHub)")
     ap.add_argument("--aviso", help="arquivo de texto com um aviso pessoal ao professor, inserido no início do "
                                     "comentário. Fica fora do repositório (pode conter dado sensível).")
+    ap.add_argument("--atestado", help="imagem de documento pessoal (ex.: atestado) para a raiz do zip e o LEIA-ME. "
+                                       "Nunca é copiada para o repositório.")
     args = ap.parse_args()
     nav = next((n for n in gerar_pdfs.NAVEGADORES if pathlib.Path(n).exists()), None)
     if not nav:
@@ -66,6 +67,14 @@ def main():
         base.mkdir()
         # LEIA-ME e comentário
         leia = preencher((TEXTOS / "LEIA-ME.md").read_text(encoding="utf-8"), args.github)
+        if args.atestado:
+            img = pathlib.Path(args.atestado)
+            shutil.copy2(img, base / f"00_Atestado_Medico{img.suffix.lower()}")
+            leia += ("\n## Atestado médico\n\n"
+                     "Não consigo apresentar o trabalho na terça-feira, 15/12 (Demo Day). Envio o atestado médico, emitido em "
+                     "07/12/2026 com repouso de 7 dias, para justificar a minha falta desta semana e a da semana que vem. "
+                     f"O arquivo está na raiz do zip: `00_Atestado_Medico{img.suffix.lower()}`.\n\n"
+                     f"![Atestado médico](00_Atestado_Medico{img.suffix.lower()})\n")
         (base / "00_LEIA-ME.md").write_text(leia, encoding="utf-8")
         md_para_pdf(leia, base / "00_LEIA-ME.pdf", nav, "LEIA-ME")
         coment = preencher((TEXTOS / "COMENTARIO_PARA_A_ATIVIDADE.md").read_text(encoding="utf-8"), args.github)

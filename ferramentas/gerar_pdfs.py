@@ -297,6 +297,31 @@ NOMES = {"agosto": "01_Agosto_2026_Atividades", "setembro": "02_Setembro_2026_At
          "outubro": "03_Outubro_2026_Atividades", "final": "04_Atividade_Final_Novembro_Dezembro_Carrex"}
 
 
+def imprimir_pdf(nav, html_arq, pdf, espera_ms=None, tentativas=3):
+    """Converte HTML em PDF com o navegador em modo headless e CONFERE que o arquivo novo foi gravado.
+
+    O Edge às vezes termina com código 0 sem gravar nada (por exemplo, quando entrega o trabalho a
+    uma janela já aberta). Por isso: apaga o PDF antigo, usa um perfil temporário próprio, confere se o
+    arquivo existe e tenta de novo. Sem isso, um PDF velho passaria como se fosse novo.
+    """
+    import tempfile
+    import time
+    pdf = pathlib.Path(pdf)
+    for tentativa in range(1, tentativas + 1):
+        pdf.unlink(missing_ok=True)
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as perfil:
+            cmd = [nav, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--no-first-run",
+                   f"--user-data-dir={perfil}", f"--print-to-pdf={pdf}"]
+            if espera_ms:
+                cmd.append(f"--virtual-time-budget={espera_ms}")
+            subprocess.run(cmd + [pathlib.Path(html_arq).as_uri()], capture_output=True, timeout=180)
+            for _ in range(20):
+                if pdf.exists() and pdf.stat().st_size > 0:
+                    return pdf
+                time.sleep(0.5)
+    raise RuntimeError(f"O navegador não gerou {pdf.name} depois de {tentativas} tentativas.")
+
+
 def main():
     SAIDA.mkdir(exist_ok=True)
     TMP.mkdir(exist_ok=True)
@@ -319,9 +344,7 @@ def main():
         arq = TMP / f"{nome}.html"
         arq.write_text(html, encoding="utf-8")
         pdf = SAIDA / f"{nome}.pdf"
-        subprocess.run([nav, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                        "--virtual-time-budget=8000", f"--print-to-pdf={pdf}", arq.as_uri()],
-                       check=True, capture_output=True)
+        imprimir_pdf(nav, arq, pdf, espera_ms=8000)
         print("gerado:", pdf.name, f"{pdf.stat().st_size // 1024} KB")
     gerar_roteiro(nav)
 
@@ -338,8 +361,7 @@ def gerar_roteiro(nav):
     arq = TMP / "roteiro.html"
     arq.write_text(html, encoding="utf-8")
     pdf = origem.with_suffix(".pdf")
-    subprocess.run([nav, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={pdf}", arq.as_uri()], check=True, capture_output=True)
+    imprimir_pdf(nav, arq, pdf)
     print("gerado:", pdf.name, f"{pdf.stat().st_size // 1024} KB")
 
 
