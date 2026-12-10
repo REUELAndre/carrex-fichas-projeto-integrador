@@ -144,7 +144,14 @@ Onde está cada coisa:
     - Ficha 18: validação com o usuário.
     - Ficha 19: guia de reprodução.
     - Ficha 20: retrospectiva e pitch.
+  - Projeto_Carrex_Fichas\docs\: a pasta pedida no checklist de entrega. Contém:
+    - os ADRs, um por arquivo (ADR-001 a ADR-005);
+    - os diagramas de camadas, de modelo de dados e da máquina de estados;
+    - o contrato da API (OpenAPI 3, conferido com as rotas do código);
+    - o quadro de tarefas, com as histórias classificadas E/I/D/F;
+    - o Kit de Artefatos da disciplina preenchido (Kit_Artefatos_Carrex.xlsx).
   - Projeto_Carrex_Fichas\evidencias\: saídas dos testes de cada versão e prints das telas.
+  - Notas de cada versão: na aba Releases do GitHub (v1.0, v1.1 e v1.2) e no CHANGELOG.md.
   - Atividade_Final_Novembro_Dezembro_Carrex.pdf: todo o conteúdo de novembro e dezembro num só documento.
   - Roteiro_Apresentacao_Demo_Day.pdf: roteiro da apresentação de 15/12.
 

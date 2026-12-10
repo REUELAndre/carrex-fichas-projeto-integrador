@@ -2,6 +2,8 @@
 
 Referências: SOMMERVILLE (2018), 5.4.2 (modelos de estado), p. 137–138, Fig. 5.16; PRESSMAN & MAXIM (2021), 8.5.
 
+Os diagramas desta ficha também estão separados em [`docs/diagramas/`](../docs/diagramas/).
+
 ## Modelo de dados
 
 Definido em `mvp/src/models.py` (SQLAlchemy); o banco SQLite é criado por `db.create_all()`.

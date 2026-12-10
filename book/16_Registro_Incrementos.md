@@ -2,6 +2,16 @@
 
 Referência: PRESSMAN & MAXIM (2021), cap. 4, 4.5–4.7 — cada protótipo volta à avaliação e termina em decisão registrada.
 
+Cada incremento tem uma tag no Git, e cada link abaixo abre o código exatamente como ele foi entregue:
+
+| Versão | Código nessa versão | Notas da versão |
+|---|---|---|
+| `inc1` | https://github.com/REUELAndre/carrex-fichas-projeto-integrador/tree/inc1 | Incremento 1 (CHANGELOG) |
+| `inc2` | https://github.com/REUELAndre/carrex-fichas-projeto-integrador/tree/inc2 | Incremento 2 (CHANGELOG) |
+| `v1.0` | https://github.com/REUELAndre/carrex-fichas-projeto-integrador/tree/v1.0 | https://github.com/REUELAndre/carrex-fichas-projeto-integrador/releases/tag/v1.0 |
+| `v1.1` | https://github.com/REUELAndre/carrex-fichas-projeto-integrador/tree/v1.1 | https://github.com/REUELAndre/carrex-fichas-projeto-integrador/releases/tag/v1.1 |
+| `v1.2` | https://github.com/REUELAndre/carrex-fichas-projeto-integrador/tree/v1.2 | https://github.com/REUELAndre/carrex-fichas-projeto-integrador/releases/tag/v1.2 |
+
 ## Incremento 1 — emitir e listar (H1) · tag `inc1`
 
 | | |

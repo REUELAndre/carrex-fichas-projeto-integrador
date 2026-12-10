@@ -32,6 +32,7 @@ O passo a passo completo, com a execução manual, um roteiro de conferência e 
 | `02_Setembro/` | PDF do mês + Aulas 5 e 6: full stack com CRUD (U4/U5), revisão conclusiva; Fichas 1 a 10 do Caderno de Dinâmicas |
 | `03_Outubro/` | PDF do mês: Fichas 11 a 14 (hipóteses, incrementos e DoD, histórias, modelo e máquina de estados) |
 | **`04_Atividade_Final_Carrex/`** | **Atividade final:** `Projeto_Carrex_Fichas/` (o projeto, igual ao GitHub), o PDF da atividade final (Fichas 15 a 20, incrementos, testes, segurança, release) e o roteiro do Demo Day |
+| `…\Projeto_Carrex_Fichas\docs\` | ADRs, diagramas, contrato da API (OpenAPI), quadro de tarefas e Kit de Artefatos preenchido |
 | `COMENTARIO_PARA_A_ATIVIDADE.txt` | Explicação de cada atividade, de como funciona e de como executar |
 
 ## Observações

@@ -2,6 +2,8 @@
 
 Referências: SOMMERVILLE (2018), 6.3.1 (arquitetura em camadas), p. 156; MARTIN (2019), *Arquitetura Limpa*; formato de ADR conforme *architectural-decision-records* (AWS Prescriptive Guidance) e o modelo `ADR-000` do OS_OFB — Contexto · Decisão · Alternativas · Consequências · Fundamentação.
 
+Cada ADR também está num arquivo próprio em [`docs/adr/`](../docs/adr/), e o contrato da API está em [`docs/api/`](../docs/api/contrato_api_v1.md) (OpenAPI 3).
+
 ## Diagrama de camadas
 
 ```mermaid

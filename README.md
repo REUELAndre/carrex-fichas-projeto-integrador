@@ -80,7 +80,8 @@ mvp/src/api.py        API REST /api/v1 (ADR-005)
 mvp/src/templates/    telas Jinja
 mvp/src/static/       CSS e painel.js
 mvp/tests/            pytest: servicos, fluxo, seguranca, api, crud
-book/                 Fichas 1–20 e ADRs
+book/                 Fichas 1–20 (o Book)
+docs/                 ADRs, diagramas, contrato da API (OpenAPI), quadro de tarefas e Kit de Artefatos
 evidencias/           saídas do pytest e prints
 ferramentas/          geração dos PDFs e do zip de entrega (não é preciso para executar o sistema)
 ```

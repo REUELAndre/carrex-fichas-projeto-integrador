@@ -11,6 +11,9 @@
 
 ## Controle das fichas
 
+O mesmo controle está no Kit de Artefatos da disciplina, preenchido em [`docs/Kit_Artefatos_Carrex.xlsx`](../docs/Kit_Artefatos_Carrex.xlsx).
+
+
 | Ficha | Nome | Evidência | Arquivo | Status |
 |---|---|---|---|---|
 | 1–10 | Ciclo 1 (descoberta) | Cartões, matriz, pitch, escopo, ADR-001, proposta | [01_Ciclo1_Fichas_01_a_10.md](01_Ciclo1_Fichas_01_a_10.md) | Sim |
@@ -30,8 +33,8 @@
 | # | Critério (pts) | Onde está |
 |---|---|---|
 | 1 | Problema e hipóteses (4) | Fichas 1–5, 8, 11 |
-| 2 | Backlog, histórias e critérios (4) | Fichas 6, 13 |
-| 3 | Modelo, arquitetura e ADRs (4) | Fichas 7, 14, 15 |
+| 2 | Backlog, histórias e critérios (4) | Fichas 6, 13 (histórias com classe E/I/D/F) · [quadro de tarefas](../docs/quadro_de_tarefas.md) |
+| 3 | Modelo, arquitetura e ADRs (4) | Fichas 7, 14, 15 · [`docs/`](../docs/README.md): ADRs, diagramas e [contrato da API](../docs/api/contrato_api_v1.md) |
 | 4 | Incrementos e testes (4) | Fichas 12, 16, 17 |
 | 5 | Validação com o usuário (4) | Ficha 18 |
 | 6 | Reprodutibilidade (4) | Ficha 19 + README |
